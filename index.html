@@ -13,7 +13,6 @@
 
   <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
   <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
 
   <style>
     :root {
@@ -703,8 +702,8 @@
                 <span class="w-10 h-10 rounded-2xl bg-emerald-50 text-emerald-700 font-extrabold text-sm flex items-center justify-center border border-emerald-100">03</span>
                 <span class="text-[11px] font-semibold text-slate-400">Clean share link</span>
               </div>
-              <h3 class="text-[17px] font-bold tracking-tight text-slate-900">Unlock Clean Link via WhatsApp/UPI</h3>
-              <p class="text-sm text-slate-600 leading-relaxed">Tap unlock to send your pre-filled order summary on WhatsApp, pay via UPI, and receive your crisp watermark-free card link.</p>
+              <h3 class="text-[17px] font-bold tracking-tight text-slate-900">Pay, Unlock &amp; Download</h3>
+              <p class="text-sm text-slate-600 leading-relaxed">Pay via UPI QR, UPI apps, bank transfer or WhatsApp. Once verified, unlock and download the clean card as a video or image — send it anywhere.</p>
             </article>
           </div>
         </section>
@@ -981,7 +980,7 @@
                   <li class="flex items-start gap-2.5"><span class="text-emerald-600 font-bold">✓</span>All 4 classic styles (Red, Night, Mint, Gold)</li>
                   <li class="flex items-start gap-2.5"><span class="text-emerald-600 font-bold">✓</span>Custom recipient name &amp; message</li>
                   <li class="flex items-start gap-2.5"><span class="text-emerald-600 font-bold">✓</span>All 4 formats (9:16, 4:5, 1:1, 16:9)</li>
-                  <li class="flex items-start gap-2.5"><span class="text-emerald-600 font-bold">✓</span>Watermark-free shareable link</li>
+                  <li class="flex items-start gap-2.5"><span class="text-emerald-600 font-bold">✓</span>Watermark-free video / PNG download</li>
                 </ul>
               </div>
               <a href="?mode=builder&tier=standard&theme=classic-red" target="_blank" rel="noopener noreferrer" data-builder-link class="w-full text-center rounded-2xl border border-slate-200 hover:border-slate-900 hover:bg-slate-50 text-slate-900 py-3.5 text-sm font-bold transition">
@@ -1036,7 +1035,7 @@
                   <li class="flex items-start gap-2.5"><span class="text-amber-300 font-bold">✓</span>6+ sec 3D Santa entrance &amp; gift unboxing</li>
                   <li class="flex items-start gap-2.5"><span class="text-amber-300 font-bold">✓</span>Midnight Aurora, Royal Velvet &amp; Crystal Palace</li>
                   <li class="flex items-start gap-2.5"><span class="text-amber-300 font-bold">✓</span>Glowing 3D name reveal &amp; ↻ Replay button</li>
-                  <li class="flex items-start gap-2.5"><span class="text-amber-300 font-bold">✓</span>Clean full-screen link + Share button</li>
+                  <li class="flex items-start gap-2.5"><span class="text-amber-300 font-bold">✓</span>Downloadable video &amp; PNG + clean share link</li>
                 </ul>
               </div>
               <a href="?mode=builder&tier=premium&theme=aurora" target="_blank" rel="noopener noreferrer" data-builder-link class="btn-primary w-full text-center rounded-2xl py-3.5 text-sm font-bold">
@@ -1045,7 +1044,14 @@
             </div>
           </div>
 
-          <p class="text-center text-xs font-medium text-slate-500">One-time payment via GPay, PhonePe, or Paytm UPI on WhatsApp · No hidden charges or subscriptions.</p>
+          <div class="text-center space-y-2.5">
+            <div class="flex flex-wrap items-center justify-center gap-2 text-[11px] font-semibold text-slate-600">
+              <span class="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 border border-emerald-200/70 px-3 py-1.5 text-emerald-800">⌗ Scan-and-Pay UPI QR</span>
+              <span class="inline-flex items-center gap-1.5 rounded-full bg-slate-50 border border-slate-200/70 px-3 py-1.5">GPay · PhonePe · Paytm</span>
+              <span class="inline-flex items-center gap-1.5 rounded-full bg-slate-50 border border-slate-200/70 px-3 py-1.5">IMPS / NEFT Bank Transfer</span>
+            </div>
+            <p class="text-xs font-medium text-slate-500">One-time payment · No hidden charges or subscriptions · Payment help: <span id="footer-pay-phone" class="font-bold text-slate-700 tabular-nums">+91 78608 35486</span></p>
+          </div>
         </section>
 
         <!-- 8. TESTIMONIALS -->
@@ -1180,9 +1186,16 @@
         <button type="button" data-occasion="newyear" class="hover:text-slate-900 cursor-pointer">New Year</button>
         <button type="button" data-occasion="birthday" class="hover:text-slate-900 cursor-pointer">Birthday</button>
         <a href="?mode=builder" target="_blank" rel="noopener noreferrer" data-builder-link class="text-[#C81E3A] hover:underline">Open Builder ↗</a>
+        <a href="?mode=confirm" target="_blank" rel="noopener noreferrer" data-confirm-link class="text-emerald-700 hover:underline">Order Confirmation ↗</a>
       </div>
-      <div class="text-slate-400">© 2026 Wishfold. Made for thoughtful gifting.</div>
+      <div class="text-slate-400 text-center sm:text-right">© 2026 Wishfold · Payments: UPI QR, UPI apps &amp; bank transfer · <span id="footer-contact-phone" class="font-semibold text-slate-500 tabular-nums">+91 78608 35486</span></div>
     </footer>
+
+    <!-- Floating WhatsApp chat button (contact / payment help) -->
+    <a id="whatsapp-float-btn" href="#" target="_blank" rel="noopener noreferrer" aria-label="Chat with us on WhatsApp"
+       class="fixed z-30 left-3 sm:left-6 bottom-[86px] lg:bottom-6 w-12 h-12 rounded-full bg-[#25D366] hover:bg-[#1EBE5A] text-white flex items-center justify-center shadow-[0_10px_26px_-8px_rgba(37,211,102,0.75)] transition hover:scale-105 active:scale-95">
+      <svg width="23" height="23" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.95 1.17-.17.2-.35.22-.65.07-.3-.15-1.27-.47-2.42-1.5-.9-.8-1.5-1.79-1.67-2.09-.17-.3-.02-.46.13-.61.15-.15.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.58c-.2 0-.52.08-.8.38-.27.3-1.04 1.02-1.04 2.5s1.07 2.9 1.22 3.1c.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.71.23 1.35.2 1.86.12.55-.08 1.73-.7 1.97-1.38.24-.68.24-1.28.17-1.4-.07-.13-.27-.2-.57-.35z"/><path d="M12.04 2C6.55 2 2.1 6.45 2.1 11.94c0 1.75.46 3.46 1.32 4.96L2 22l5.24-1.37a9.9 9.9 0 0 0 4.8 1.22h.01c5.49 0 9.94-4.45 9.94-9.94S17.53 2 12.04 2zm0 18.13h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.11.82.83-3.04-.19-.31a8.18 8.18 0 0 1-1.25-4.35c0-4.53 3.69-8.21 8.22-8.21a8.2 8.2 0 0 1 8.21 8.21c0 4.53-3.68 8.21-8.21 8.21z"/></svg>
+    </a>
 
     <!-- Sticky Mobile Bottom Quick Bar (appears after scrolling past hero in IG/mobile browser) -->
     <div id="mobile-sticky-cta" class="md:hidden fixed bottom-0 inset-x-0 z-30 px-3 pb-[max(12px,env(safe-area-inset-bottom))] pt-2 translate-y-full transition-transform duration-300 pointer-events-none">
@@ -1253,22 +1266,47 @@
 
             <!-- Security notice -->
             <div class="flex items-center justify-between gap-2 text-[11px] text-slate-500 px-0.5">
-              <span>🔒 Protected preview · Clean full-HD link sent after UPI</span>
+              <span>🔒 Protected preview · Clean video / PNG download unlocks after payment</span>
               <button type="button" id="builder-inline-replay" class="hidden text-[11px] font-bold text-slate-800 hover:text-[#C81E3A] cursor-pointer whitespace-nowrap">↻ Replay Santa</button>
             </div>
           </div>
 
-          <!-- Prominent Desktop/Tablet Checkout CTA directly beneath preview -->
+          <!-- Card Action Dock: "Download Card" vs "Proceed to Payment" (switches to downloads once unlocked) -->
           <div class="island p-4 space-y-2.5">
             <div class="flex items-center justify-between gap-2 text-xs">
               <span id="checkout-summary-line" class="font-semibold text-slate-600 truncate">Premium 3D · Midnight Aurora · Story (9:16)</span>
               <span id="checkout-savings-pill" class="hidden shrink-0 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 font-bold text-[10.5px] px-2 py-0.5">You save ₹9</span>
             </div>
-            <button type="button" id="unlock-cta-main" class="btn-primary w-full rounded-2xl py-3.5 sm:py-4 px-5 text-[15px] font-extrabold tracking-tight flex items-center justify-center gap-2 cursor-pointer">
-              <svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.03 2C6.5 2 2.02 6.48 2.02 12c0 1.77.46 3.5 1.34 5.02L2 22l5.12-1.34A9.96 9.96 0 0 0 12.03 22C17.55 22 22 17.52 22 12S17.55 2 12.03 2zm5.82 14.12c-.24.68-1.42 1.3-1.97 1.38-.51.08-1.15.11-1.86-.12-.43-.14-.99-.32-1.7-.63-2.99-1.29-4.94-4.3-5.09-4.5-.15-.2-1.22-1.62-1.22-3.09 0-1.47.77-2.2 1.04-2.5.27-.3.6-.37.8-.37h.58c.18 0 .43-.07.68.52.25.6.85 2.07.92 2.22.08.15.13.33.03.53-.1.2-.15.33-.3.5-.15.18-.32.4-.45.54-.15.15-.3.31-.13.61.18.3.78 1.28 1.67 2.08 1.15 1.02 2.11 1.34 2.41 1.49.3.15.48.12.66-.08.18-.2.75-.88.95-1.18.2-.3.4-.25.67-.15.28.1 1.75.83 2.05.98.3.15.5.22.58.35.07.12.07.72-.17 1.4z"/></svg>
-              <span id="unlock-cta-label">Unlock Clean Card · ₹79</span>
-            </button>
-            <p class="text-[11px] text-center text-slate-400 font-medium">Pay by UPI QR / UPI ID, or order directly on WhatsApp · clean card unlocked after payment</p>
+
+            <!-- PRE-UNLOCK: Download (opens payment) or Proceed to Payment -->
+            <div id="pay-dock" class="space-y-2">
+              <div class="grid grid-cols-2 gap-2">
+                <button type="button" id="download-gate-btn" class="rounded-2xl bg-slate-900 hover:bg-slate-800 text-white py-3.5 sm:py-4 px-3 text-[13.5px] sm:text-[14.5px] font-extrabold tracking-tight flex items-center justify-center gap-1.5 cursor-pointer transition active:scale-[0.985]">
+                  <span aria-hidden="true">⬇</span><span>Download Card</span>
+                </button>
+                <button type="button" id="unlock-cta-main" class="btn-primary rounded-2xl py-3.5 sm:py-4 px-3 text-[13.5px] sm:text-[14.5px] font-extrabold tracking-tight flex items-center justify-center gap-1.5 cursor-pointer">
+                  <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.03 2C6.5 2 2.02 6.48 2.02 12c0 1.77.46 3.5 1.34 5.02L2 22l5.12-1.34A9.96 9.96 0 0 0 12.03 22C17.55 22 22 17.52 22 12S17.55 2 12.03 2zm5.82 14.12c-.24.68-1.42 1.3-1.97 1.38-.51.08-1.15.11-1.86-.12-.43-.14-.99-.32-1.7-.63-2.99-1.29-4.94-4.3-5.09-4.5-.15-.2-1.22-1.62-1.22-3.09 0-1.47.77-2.2 1.04-2.5.27-.3.6-.37.8-.37h.58c.18 0 .43-.07.68.52.25.6.85 2.07.92 2.22.08.15.13.33.03.53-.1.2-.15.33-.3.5-.15.18-.32.4-.45.54-.15.15-.3.31-.13.61.18.3.78 1.28 1.67 2.08 1.15 1.02 2.11 1.34 2.41 1.49.3.15.48.12.66-.08.18-.2.75-.88.95-1.18.2-.3.4-.25.67-.15.28.1 1.75.83 2.05.98.3.15.5.22.58.35.07.12.07.72-.17 1.4z"/></svg>
+                  <span id="unlock-cta-label">Pay ₹79 &amp; Unlock</span>
+                </button>
+              </div>
+              <p class="text-[11px] text-center text-slate-400 font-medium">Download unlocks after payment · UPI QR, UPI apps, bank transfer or WhatsApp</p>
+            </div>
+
+            <!-- POST-UNLOCK: payment verified → downloads enabled -->
+            <div id="download-dock" class="hidden space-y-2">
+              <div class="flex items-center gap-2 rounded-xl bg-emerald-50 border border-emerald-200 px-3 py-2 text-[11.5px] font-bold text-emerald-800 leading-snug">
+                <span>✓ Payment unlocked — download your clean card &amp; send it to anyone</span>
+              </div>
+              <div class="grid grid-cols-2 gap-2">
+                <button type="button" id="dl-video-btn" class="rounded-2xl bg-slate-900 hover:bg-slate-800 text-white py-3.5 sm:py-4 px-3 text-[13.5px] sm:text-[14.5px] font-extrabold tracking-tight flex items-center justify-center gap-1.5 cursor-pointer transition active:scale-[0.985]">
+                  <span aria-hidden="true">⬇</span><span id="dl-video-label">Video · 9s</span>
+                </button>
+                <button type="button" id="dl-png-btn" class="rounded-2xl border-2 border-slate-900 bg-white hover:bg-slate-50 text-slate-900 py-3.5 sm:py-4 px-3 text-[13.5px] sm:text-[14.5px] font-extrabold tracking-tight flex items-center justify-center gap-1.5 cursor-pointer transition active:scale-[0.985]">
+                  <span aria-hidden="true">🖼</span><span>Image · PNG</span>
+                </button>
+              </div>
+              <p class="text-[11px] text-center text-slate-400 font-medium">Attach the video / image directly on WhatsApp, Instagram or Email — no link needed.</p>
+            </div>
           </div>
         </section>
 
@@ -1382,63 +1420,187 @@
       </div>
     </main>
 
-    <!-- Sticky Mobile Bottom Unlock Dock -->
+    <!-- Sticky Mobile Bottom Action Dock (Download / Pay → Video / PNG after unlock) -->
     <div class="lg:hidden fixed bottom-0 inset-x-0 z-40 px-3 pb-[max(12px,env(safe-area-inset-bottom))] pt-2 bg-gradient-to-t from-[#F8FAFC] via-[#F8FAFC]/95 to-transparent">
-      <button type="button" id="unlock-cta-mobile" class="btn-primary w-full rounded-2xl py-3.5 px-5 text-[14.5px] font-extrabold tracking-tight flex items-center justify-center gap-2 shadow-xl cursor-pointer">
-        <span id="unlock-cta-mobile-label">Unlock Clean Card · ₹79</span>
-        <span aria-hidden="true">→</span>
-      </button>
+      <div id="mobile-pay-dock" class="grid grid-cols-2 gap-2">
+        <button type="button" id="download-gate-mobile" class="rounded-2xl bg-slate-900 text-white py-3.5 px-3 text-[13px] font-extrabold tracking-tight flex items-center justify-center gap-1.5 shadow-xl cursor-pointer active:scale-[0.985]">
+          <span aria-hidden="true">⬇</span><span>Download</span>
+        </button>
+        <button type="button" id="unlock-cta-mobile" class="btn-primary rounded-2xl py-3.5 px-3 text-[13px] font-extrabold tracking-tight flex items-center justify-center gap-1.5 shadow-xl cursor-pointer active:scale-[0.985]">
+          <span id="unlock-cta-mobile-label">Pay ₹79 &amp; Unlock</span>
+        </button>
+      </div>
+      <div id="mobile-download-dock" class="hidden grid grid-cols-2 gap-2">
+        <button type="button" id="dl-video-mobile" class="rounded-2xl bg-slate-900 text-white py-3.5 px-3 text-[13px] font-extrabold tracking-tight flex items-center justify-center gap-1.5 shadow-xl cursor-pointer active:scale-[0.985]">
+          <span aria-hidden="true">⬇</span><span id="dl-video-mobile-label">Video · 9s</span>
+        </button>
+        <button type="button" id="dl-png-mobile" class="rounded-2xl bg-white border-2 border-slate-900 text-slate-900 py-3.5 px-3 text-[13px] font-extrabold tracking-tight flex items-center justify-center gap-1.5 shadow-xl cursor-pointer active:scale-[0.985]">
+          <span aria-hidden="true">🖼</span><span>PNG</span>
+        </button>
+      </div>
     </div>
   </div>
 
-  <!-- Pay & Unlock Modal: UPI QR / UPI ID / UPI app + WhatsApp -->
-  <div id="order-modal" class="hidden fixed inset-0 z-50 bg-slate-950/45 backdrop-blur-sm flex items-end sm:items-center justify-center p-3 sm:p-5">
-    <div class="island w-full max-w-md p-5 sm:p-6 space-y-4 tab-panel max-h-[92dvh] overflow-y-auto">
+  <!-- Checkout Payment Sheet (UPI QR · UPI Apps · Bank Transfer · WhatsApp order) -->
+  <div id="order-modal" class="hidden fixed inset-0 z-50 bg-slate-950/50 backdrop-blur-sm flex items-end sm:items-center justify-center p-3 sm:p-5" role="dialog" aria-modal="true" aria-labelledby="pay-sheet-title">
+    <div class="island w-full max-w-md max-h-[90dvh] overflow-y-auto no-scrollbar p-5 sm:p-6 space-y-4 tab-panel">
+      <!-- Header -->
       <div class="flex items-start justify-between gap-3">
         <div>
-          <span class="inline-block rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 px-2.5 py-0.5 text-[10.5px] font-bold">Order Ready</span>
-          <h3 class="text-lg font-extrabold text-slate-900 mt-1">Pay &amp; unlock your card</h3>
+          <span class="inline-block rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 px-2.5 py-0.5 text-[10.5px] font-bold">🔐 Secure Checkout</span>
+          <h3 id="pay-sheet-title" class="text-lg font-extrabold text-slate-900 mt-1">Pay &amp; unlock your card</h3>
+          <p class="text-xs text-slate-500 mt-0.5">Choose any payment method below — your order summary goes to us on WhatsApp.</p>
         </div>
-        <button type="button" id="order-modal-close" aria-label="Close modal" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center font-bold cursor-pointer">✕</button>
+        <button type="button" id="order-modal-close" aria-label="Close checkout" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center font-bold cursor-pointer shrink-0">✕</button>
       </div>
-      <pre id="order-summary-preview" class="whitespace-pre-wrap font-sans text-xs text-slate-700 bg-slate-50 border border-slate-200/80 rounded-2xl p-3.5 leading-relaxed"></pre>
 
-      <div class="rounded-2xl border border-slate-200/80 bg-slate-50/70 p-4 space-y-3">
+      <!-- Total payable banner -->
+      <div class="rounded-2xl bg-slate-900 text-white px-4 py-3 flex items-center justify-between shadow-md">
+        <span class="text-xs font-semibold text-slate-300">Total payable</span>
+        <span id="pay-total-price" class="text-[22px] font-extrabold tracking-tight tabular-nums">₹79</span>
+      </div>
+
+      <!-- Shown when the customer tapped "Download Card" -->
+      <div id="pay-download-banner" class="hidden rounded-2xl bg-amber-50 border border-amber-200 px-3.5 py-2.5 text-[11.5px] font-bold text-amber-800 leading-snug">
+        🎁 Download unlocks instantly once your payment is verified — pay below, then enter the unlock code we send you on WhatsApp.
+      </div>
+
+      <!-- Unlock code = payment verification token sent by the owner on WhatsApp -->
+      <div class="rounded-2xl border border-slate-200 bg-slate-50 p-3.5 space-y-2.5">
         <div class="flex items-center justify-between gap-2">
-          <span class="text-xs font-extrabold uppercase tracking-[0.12em] text-slate-500">Pay via UPI</span>
-          <span id="upi-amount" class="text-xl font-extrabold text-slate-900">₹79</span>
+          <span class="text-xs font-extrabold text-slate-800">🔑 Already paid?</span>
+          <span class="text-[10px] font-medium text-slate-500 text-right leading-tight">Enter the unlock code sent on WhatsApp</span>
         </div>
-        <div class="flex flex-col items-center gap-2">
-          <div id="upi-qr" class="w-44 h-44 rounded-2xl bg-white p-2.5 border border-slate-200 flex items-center justify-center text-[11px] font-semibold text-slate-400 text-center"></div>
-          <p class="text-[11px] text-slate-500 font-medium text-center">Scan with GPay, PhonePe, Paytm or any UPI app · amount &amp; order ID are pre-filled</p>
+        <div class="flex gap-2">
+          <input id="unlock-code-input" type="text" autocomplete="off" spellcheck="false" placeholder="Paste unlock code" class="flex-1 min-w-0 rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-xs font-bold text-slate-900 placeholder:text-slate-400 placeholder:font-medium focus:border-slate-900 focus:outline-none transition" />
+          <button type="button" id="unlock-code-btn" class="rounded-xl bg-slate-900 hover:bg-slate-700 text-white text-xs font-extrabold px-4 cursor-pointer transition shrink-0">Unlock &amp; Download</button>
         </div>
-        <div class="flex items-center gap-2">
-          <div id="upi-id-text" class="flex-1 min-w-0 truncate rounded-xl bg-white border border-slate-200 px-3 py-2.5 text-[12.5px] font-bold text-slate-900"></div>
-          <button type="button" id="upi-copy-btn" class="shrink-0 rounded-xl bg-slate-100 hover:bg-slate-200/80 text-slate-800 px-3.5 py-2.5 text-xs font-bold cursor-pointer transition">Copy UPI ID</button>
-        </div>
-        <a id="upi-app-link" href="#" class="md:hidden btn-primary w-full rounded-2xl py-3 px-5 text-sm font-extrabold tracking-tight flex items-center justify-center gap-2">
-          <span id="upi-app-label">Pay in UPI app</span>
-          <span aria-hidden="true">→</span>
-        </a>
       </div>
 
-      <div class="space-y-1.5">
-        <label for="order-customer-phone" class="block text-[11px] font-bold text-slate-600">Your WhatsApp number <span class="font-medium text-slate-400">(your card &amp; receipt will be sent here)</span></label>
-        <input id="order-customer-phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="98765 43210" class="w-full rounded-2xl border border-slate-200 bg-slate-50/70 px-4 py-3 text-[15px] font-bold text-slate-900 placeholder:text-slate-400 placeholder:font-medium focus:bg-white focus:border-slate-900 focus:outline-none transition" />
+      <!-- Payment method tabs -->
+      <div class="grid grid-cols-3 gap-1 bg-slate-100 p-1 rounded-2xl border border-slate-200/70" role="tablist" aria-label="Payment method">
+        <button type="button" data-paytab="qr" class="rounded-xl py-2 text-[11.5px] font-bold bg-slate-900 text-white shadow-sm cursor-pointer transition">Scan &amp; Pay QR</button>
+        <button type="button" data-paytab="apps" class="rounded-xl py-2 text-[11.5px] font-bold text-slate-500 hover:text-slate-800 cursor-pointer transition">UPI Apps</button>
+        <button type="button" data-paytab="bank" class="rounded-xl py-2 text-[11.5px] font-bold text-slate-500 hover:text-slate-800 cursor-pointer transition">Bank Transfer</button>
       </div>
 
+      <!-- PANEL 1: Scan-and-Pay UPI QR (auto-generated with amount pre-filled) -->
+      <div id="pay-panel-qr" class="pay-panel">
+        <div class="rounded-2xl border border-slate-200 bg-white p-4 flex flex-col items-center gap-3">
+          <img id="upi-qr-img" width="210" height="210" class="w-[210px] h-[210px] rounded-xl border border-slate-100 shadow-sm bg-white" alt="Scan-and-pay UPI QR code with the order amount auto-filled" />
+          <div id="upi-qr-fallback" class="hidden w-[210px] h-[210px] rounded-xl border-2 border-dashed border-slate-200 flex items-center justify-center text-center text-xs font-semibold text-slate-400 p-4">QR couldn't load (offline?). Use the UPI ID below or pay via Bank Transfer.</div>
+          <p class="text-[11px] text-center text-slate-500 leading-relaxed">Scan with <b class="text-slate-700">GPay, PhonePe, Paytm or any UPI app</b> — the amount is already filled in for you.</p>
+          <div id="upi-config-note" class="hidden w-full rounded-xl bg-amber-50 border border-amber-200 px-3 py-2 text-[10.5px] font-semibold text-amber-800 text-center">Owner: set your real UPI_ID inside APP_CONFIG.PAYMENT to activate this QR.</div>
+          <div class="w-full flex items-center gap-2 bg-slate-50 border border-slate-200/80 rounded-xl px-3 py-2.5">
+            <span class="text-[10px] uppercase tracking-wider font-extrabold text-slate-400">UPI ID</span>
+            <code id="upi-id-label" class="flex-1 text-xs font-bold text-slate-800 truncate text-center">yourname@upi</code>
+            <button type="button" id="copy-upi-id" class="rounded-lg bg-slate-900 hover:bg-slate-700 text-white text-[10.5px] font-bold px-2.5 py-1.5 cursor-pointer transition shrink-0">Copy</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- PANEL 2: One-tap UPI App deep links -->
+      <div id="pay-panel-apps" class="pay-panel hidden">
+        <div class="grid grid-cols-2 gap-2.5">
+          <a data-upi-app-link href="#" class="flex items-center gap-2.5 rounded-2xl border border-slate-200 bg-white px-3.5 py-3 hover:border-slate-400 hover:shadow-md transition">
+            <span class="w-8 h-8 rounded-full flex items-center justify-center text-white text-[11px] font-extrabold shrink-0 shadow-sm" style="background:conic-gradient(#EA4335 0 25%, #4285F4 25% 50%, #34A853 50% 75%, #FBBC05 75% 100%)">G</span>
+            <span><span class="block text-xs font-extrabold text-slate-900">Google Pay</span><span class="block text-[10px] font-medium text-slate-500">Opens GPay app</span></span>
+          </a>
+          <a data-upi-app-link href="#" class="flex items-center gap-2.5 rounded-2xl border border-slate-200 bg-white px-3.5 py-3 hover:border-slate-400 hover:shadow-md transition">
+            <span class="w-8 h-8 rounded-full bg-[#5F259F] flex items-center justify-center text-white text-[11px] font-extrabold shrink-0 shadow-sm">Pe</span>
+            <span><span class="block text-xs font-extrabold text-slate-900">PhonePe</span><span class="block text-[10px] font-medium text-slate-500">Opens PhonePe app</span></span>
+          </a>
+          <a data-upi-app-link href="#" class="flex items-center gap-2.5 rounded-2xl border border-slate-200 bg-white px-3.5 py-3 hover:border-slate-400 hover:shadow-md transition">
+            <span class="w-8 h-8 rounded-full bg-[#00BAF2] flex items-center justify-center text-white text-[11px] font-extrabold shrink-0 shadow-sm">Pt</span>
+            <span><span class="block text-xs font-extrabold text-slate-900">Paytm</span><span class="block text-[10px] font-medium text-slate-500">Opens Paytm app</span></span>
+          </a>
+          <a data-upi-app-link href="#" class="flex items-center gap-2.5 rounded-2xl border border-slate-200 bg-white px-3.5 py-3 hover:border-slate-400 hover:shadow-md transition">
+            <span class="w-8 h-8 rounded-full bg-[#09804C] flex items-center justify-center text-white text-[12px] font-extrabold shrink-0 shadow-sm">₹</span>
+            <span><span class="block text-xs font-extrabold text-slate-900">BHIM / Others</span><span class="block text-[10px] font-medium text-slate-500">Any UPI app</span></span>
+          </a>
+        </div>
+        <p class="text-[10.5px] text-center text-slate-400 font-medium mt-2.5 leading-relaxed">On mobile this opens your UPI app with the exact amount pre-filled. On desktop, scan the QR with your phone instead.</p>
+      </div>
+
+      <!-- PANEL 3: Bank transfer details with per-field copy -->
+      <div id="pay-panel-bank" class="pay-panel hidden">
+        <div class="rounded-2xl border border-slate-200 bg-white divide-y divide-slate-100 overflow-hidden">
+          <div class="flex items-center gap-3 px-4 py-3">
+            <div class="flex-1 min-w-0">
+              <div class="text-[10px] uppercase tracking-wider font-extrabold text-slate-400">Account Holder Name</div>
+              <div id="bank-value-name" class="text-[12.5px] font-bold text-slate-800 truncate">—</div>
+            </div>
+            <button type="button" data-bank-copy="name" data-bank-label="Account name" class="rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-[10.5px] font-bold px-2.5 py-1.5 cursor-pointer transition shrink-0">Copy</button>
+          </div>
+          <div class="flex items-center gap-3 px-4 py-3">
+            <div class="flex-1 min-w-0">
+              <div class="text-[10px] uppercase tracking-wider font-extrabold text-slate-400">Account Number</div>
+              <div id="bank-value-number" class="text-[12.5px] font-bold text-slate-800 truncate tabular-nums">—</div>
+            </div>
+            <button type="button" data-bank-copy="number" data-bank-label="Account number" class="rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-[10.5px] font-bold px-2.5 py-1.5 cursor-pointer transition shrink-0">Copy</button>
+          </div>
+          <div class="flex items-center gap-3 px-4 py-3">
+            <div class="flex-1 min-w-0">
+              <div class="text-[10px] uppercase tracking-wider font-extrabold text-slate-400">IFSC Code</div>
+              <div id="bank-value-ifsc" class="text-[12.5px] font-bold text-slate-800 truncate uppercase">—</div>
+            </div>
+            <button type="button" data-bank-copy="ifsc" data-bank-label="IFSC code" class="rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-[10.5px] font-bold px-2.5 py-1.5 cursor-pointer transition shrink-0">Copy</button>
+          </div>
+          <div class="flex items-center gap-3 px-4 py-3">
+            <div class="flex-1 min-w-0">
+              <div class="text-[10px] uppercase tracking-wider font-extrabold text-slate-400">Bank &amp; Branch</div>
+              <div id="bank-value-bank" class="text-[12.5px] font-bold text-slate-800 truncate">—</div>
+            </div>
+            <button type="button" data-bank-copy="bank" data-bank-label="Bank details" class="rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-[10.5px] font-bold px-2.5 py-1.5 cursor-pointer transition shrink-0">Copy</button>
+          </div>
+        </div>
+        <p class="text-[10.5px] text-center text-slate-400 font-medium mt-2.5 leading-relaxed">Use IMPS / NEFT / UPI-to-bank from any banking app, then send the payment screenshot along with your order on WhatsApp below.</p>
+      </div>
+
+      <!-- Collapsible order summary -->
+      <details class="group rounded-2xl border border-slate-200 bg-slate-50/70">
+        <summary class="cursor-pointer list-none [&::-webkit-details-marker]:hidden flex items-center justify-between px-4 py-3 text-xs font-extrabold text-slate-700">
+          <span>📋 Your order summary (auto-sent on WhatsApp)</span>
+          <svg class="w-3.5 h-3.5 text-slate-400 transition-transform duration-300 group-open:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6"/></svg>
+        </summary>
+        <pre id="order-summary-preview" class="whitespace-pre-wrap font-sans text-[11px] text-slate-600 px-4 pb-3.5 leading-relaxed"></pre>
+      </details>
+
+      <!-- Actions -->
       <div class="flex flex-col gap-2">
-        <a id="order-whatsapp-link" href="#" target="_blank" rel="noopener noreferrer" class="w-full text-center rounded-2xl bg-[#16A34A] hover:bg-[#15803D] text-white py-3.5 text-sm font-extrabold transition">
-          I've Paid · Send Order on WhatsApp ↗
-        </a>
-        <a id="order-whatsapp-direct" href="#" target="_blank" rel="noopener noreferrer" class="w-full text-center rounded-2xl border border-slate-200 hover:border-slate-300 bg-white text-slate-800 py-3 text-xs font-bold transition">
-          Prefer WhatsApp? Order &amp; pay there instead ↗
+        <a id="order-whatsapp-link" href="#" target="_blank" rel="noopener noreferrer" class="w-full text-center rounded-2xl bg-[#16A34A] hover:bg-[#15803D] text-white py-3.5 text-sm font-extrabold transition shadow-md">
+          Confirm Order on WhatsApp ↗
         </a>
         <button type="button" id="order-copy-btn" class="w-full rounded-2xl bg-slate-100 hover:bg-slate-200/80 text-slate-800 py-3 text-xs font-bold cursor-pointer transition">
           Copy Order Summary
         </button>
       </div>
-      <p class="text-[11px] text-center text-slate-400 font-medium">After you pay, send the screenshot on WhatsApp. We verify and send your download link + receipt.</p>
+
+      <!-- Payment help / contact number -->
+      <div class="text-center text-[11px] font-medium text-slate-500 border-t border-slate-100 pt-3.5">
+        Trouble paying? <a id="pay-support-call" href="#" class="font-extrabold text-slate-800 hover:text-[#C81E3A] underline underline-offset-2">Call</a> or <a id="pay-support-wa" href="#" target="_blank" rel="noopener noreferrer" class="font-extrabold text-[#16A34A] hover:underline underline-offset-2">WhatsApp</a> us at <span id="pay-support-number" class="font-extrabold text-slate-800 tabular-nums">+91 78608 35486</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- "Your card is ready" action popup (appears once after the first full preview cycle) -->
+  <div id="card-ready-sheet" class="hidden fixed inset-0 z-50 bg-slate-950/45 backdrop-blur-sm flex items-end sm:items-center justify-center p-3 sm:p-5" role="dialog" aria-modal="true" aria-labelledby="ready-sheet-title">
+    <div class="island w-full max-w-md p-5 sm:p-6 space-y-3.5 tab-panel">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <span class="inline-block rounded-full bg-rose-50 text-rose-700 border border-rose-200 px-2.5 py-0.5 text-[10.5px] font-bold">✨ Preview Complete</span>
+          <h3 id="ready-sheet-title" class="text-lg font-extrabold text-slate-900 mt-1">Your card for <span id="ready-recipient-name" class="text-[#C81E3A]">Friend</span> is ready!</h3>
+          <p class="text-xs text-slate-500 mt-0.5">What would you like to do next?</p>
+        </div>
+        <button type="button" id="card-ready-close" aria-label="Close" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center font-bold cursor-pointer shrink-0">✕</button>
+      </div>
+      <button type="button" id="ready-download-btn" class="w-full rounded-2xl bg-slate-900 hover:bg-slate-800 text-white py-4 text-[14.5px] font-extrabold tracking-tight flex items-center justify-center gap-2 cursor-pointer transition active:scale-[0.985]">
+        <span aria-hidden="true">⬇</span><span>Download Card</span>
+      </button>
+      <button type="button" id="ready-pay-btn" class="btn-primary w-full rounded-2xl py-4 text-[14.5px] font-extrabold tracking-tight flex items-center justify-center gap-2 cursor-pointer">
+        <span>💳 Proceed to Payment</span><span id="ready-pay-price" class="opacity-85 font-bold">· ₹79</span>
+      </button>
+      <p class="text-[11px] text-center text-slate-500 leading-relaxed">Download unlocks after payment — pay via UPI QR, UPI apps, bank transfer or directly on WhatsApp.</p>
     </div>
   </div>
 
@@ -1452,77 +1614,227 @@
       </div>
     </div>
 
-    <div class="relative z-20 flex flex-wrap items-center justify-center gap-2.5 pb-1">
-      <button type="button" id="download-video-btn" class="hidden inline-flex items-center gap-2 rounded-full bg-[#C81E3A] hover:bg-[#A61730] text-white px-5 py-2.5 text-xs sm:text-[13px] font-extrabold shadow-lg border border-white/20 transition cursor-pointer active:scale-95"><span>⬇ Download Card (Video)</span></button>
-      <button type="button" id="download-image-btn" class="hidden inline-flex items-center gap-2 rounded-full bg-white/95 hover:bg-white text-slate-900 px-5 py-2.5 text-xs sm:text-[13px] font-extrabold shadow-lg border border-white/60 transition cursor-pointer active:scale-95"><span>⬇ Card (Image)</span></button>
-      <button type="button" id="download-receipt-btn" class="hidden inline-flex items-center gap-2 rounded-full bg-white/95 hover:bg-white text-slate-900 px-5 py-2.5 text-xs sm:text-[13px] font-extrabold shadow-lg border border-white/60 transition cursor-pointer active:scale-95"><span>🧾 Order Receipt</span></button>
+    <div class="relative z-20 flex flex-wrap items-center justify-center gap-2 pb-1 max-w-[94vw]">
+      <button type="button" id="dl-video-unlocked" class="inline-flex items-center gap-1.5 rounded-full bg-slate-900 hover:bg-slate-800 text-white px-4 py-2.5 text-xs sm:text-[13px] font-extrabold shadow-lg transition cursor-pointer active:scale-95">
+        <span aria-hidden="true">⬇</span><span id="dl-video-unlocked-label">Download Video</span>
+      </button>
+      <button type="button" id="dl-png-unlocked" class="inline-flex items-center gap-1.5 rounded-full bg-white/95 hover:bg-white text-slate-900 px-4 py-2.5 text-xs sm:text-[13px] font-extrabold shadow-lg border border-white/60 transition cursor-pointer active:scale-95">
+        <span aria-hidden="true">🖼</span><span>PNG</span>
+      </button>
       <button type="button" id="share-card-btn" class="inline-flex items-center gap-2 rounded-full bg-white/95 hover:bg-white text-slate-900 px-5 py-2.5 text-xs sm:text-[13px] font-extrabold shadow-lg border border-white/60 transition cursor-pointer active:scale-95">
         <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.59 13.51l6.83 3.98M15.41 6.51l-6.82 3.98"/></svg>
         <span>Share Card Link</span>
       </button>
+      <a id="wa-share-unlocked" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 rounded-full bg-[#16A34A] hover:bg-[#15803D] text-white px-4 py-2.5 text-xs sm:text-[13px] font-extrabold shadow-lg transition cursor-pointer active:scale-95">
+        <span>Send on WhatsApp ↗</span>
+      </a>
     </div>
   </div>
 
   <!-- ========================================================= -->
-  <!-- VIEW 4: OWNER (?mode=owner) — one-tap payment approval     -->
+  <!-- VIEW 4: ORDER CONFIRMATION & OWNER LINK GENERATOR         -->
+  <!-- (?mode=confirm — for confirming WhatsApp orders & sharing -->
+  <!--  the unlocked card link back to the customer in 1 tap)    -->
   <!-- ========================================================= -->
-  <div id="view-owner" class="hidden min-h-dvh px-3.5 sm:px-6 py-6">
-    <div class="max-w-lg mx-auto space-y-4">
-      <div class="flex items-center justify-between gap-3">
-        <div class="flex items-center gap-2">
-          <span class="font-extrabold text-lg tracking-tight text-slate-900">Wishfold</span>
-          <span class="rounded-full bg-slate-900 text-white px-2.5 py-0.5 text-[10.5px] font-bold">Owner</span>
-        </div>
-        <a href="./" class="text-xs font-bold text-slate-500 hover:text-slate-900">Open site ↗</a>
-      </div>
-
-      <div id="owner-approve" class="hidden island p-5 space-y-4">
-        <div>
-          <span class="inline-block rounded-full bg-amber-50 text-amber-800 border border-amber-200 px-2.5 py-0.5 text-[10.5px] font-bold">New order</span>
-          <h2 class="text-lg font-extrabold text-slate-900 mt-1">Approve <span id="owner-order-id"></span></h2>
-        </div>
-        <dl id="owner-order-rows" class="text-[13px] space-y-2"></dl>
-        <div class="rounded-2xl bg-slate-50 border border-slate-200/80 p-3.5 flex items-center justify-between gap-3">
-          <div class="text-[11.5px] font-semibold text-slate-600 leading-snug">Check this amount &amp; the order ID in your UPI app, then approve.</div>
-          <div id="owner-amount" class="text-2xl font-extrabold text-slate-900 shrink-0"></div>
-        </div>
-        <button type="button" id="owner-approve-btn" class="btn-primary w-full rounded-2xl py-4 px-5 text-[15px] font-extrabold tracking-tight cursor-pointer">✅ Payment received — Approve &amp; send</button>
-        <div id="owner-result" class="hidden space-y-3"></div>
-      </div>
-
-      <div id="owner-setup" class="island p-5 space-y-3.5">
-        <div class="flex items-center justify-between gap-2">
-          <h2 class="text-xs font-extrabold uppercase tracking-[0.12em] text-slate-500">Owner key</h2>
-          <span id="owner-key-status" class="text-[11px] font-bold"></span>
-        </div>
-        <p id="owner-key-help" class="text-[12.5px] text-slate-600 leading-relaxed"></p>
-        <div id="owner-pub-wrap" class="hidden space-y-1.5">
-          <div class="text-[11px] font-bold text-slate-600">Public key → paste into <code class="font-bold">OWNER_PUBLIC_KEY</code> in index.html</div>
-          <textarea id="owner-pub" readonly rows="2" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-[11.5px] font-mono text-slate-800 break-all"></textarea>
-          <button type="button" id="owner-copy-pub" class="rounded-xl bg-slate-100 hover:bg-slate-200/80 text-slate-800 px-3.5 py-2 text-xs font-bold cursor-pointer transition">Copy public key</button>
-        </div>
-        <div class="flex flex-wrap gap-2">
-          <button type="button" id="owner-generate" class="btn-primary rounded-xl px-4 py-2.5 text-xs font-bold cursor-pointer">Create my owner key</button>
-          <button type="button" id="owner-backup" class="hidden rounded-xl bg-slate-100 hover:bg-slate-200/80 text-slate-800 px-3.5 py-2.5 text-xs font-bold cursor-pointer transition">Copy backup of key</button>
-        </div>
-        <details class="text-[12px] text-slate-600">
-          <summary class="cursor-pointer font-bold text-slate-700">Restore key on another phone / browser</summary>
-          <div class="pt-2 space-y-2">
-            <textarea id="owner-restore-text" rows="3" placeholder="Paste your key backup here" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-[11.5px] font-mono"></textarea>
-            <button type="button" id="owner-restore-btn" class="rounded-xl bg-slate-100 hover:bg-slate-200/80 text-slate-800 px-3.5 py-2 text-xs font-bold cursor-pointer transition">Restore</button>
+  <div id="view-confirm" class="hidden min-h-dvh pb-14">
+    <header class="sticky top-0 z-40 px-3 sm:px-6 pt-3 pb-2">
+      <div class="max-w-6xl mx-auto nav-island rounded-full px-3.5 sm:px-5 py-2 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5">
+          <button type="button" id="confirm-back-btn" class="inline-flex items-center gap-1.5 rounded-full bg-slate-100 hover:bg-slate-200/80 text-slate-800 px-3 py-1.5 text-xs font-bold transition cursor-pointer">
+            <span aria-hidden="true">←</span>
+            <span>Home</span>
+          </button>
+          <span class="hidden sm:inline text-slate-300">|</span>
+          <div class="flex items-center gap-1.5">
+            <span class="font-extrabold text-sm tracking-tight text-slate-900">Wishfold</span>
+            <span class="text-[11px] font-semibold text-slate-500">Order Confirmation &amp; Link Sender</span>
           </div>
-        </details>
-        <p class="text-[11px] text-slate-400 leading-relaxed">The private key never leaves this browser. Keep the backup somewhere safe (e.g. WhatsApp "message yourself") — never share it with customers.</p>
+        </div>
+        <span class="rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 px-3 py-1 text-[11px] font-extrabold">✓ Owner / Order Confirmation</span>
       </div>
-    </div>
-  </div>
+    </header>
 
-  <div id="view-linkstate" class="hidden min-h-dvh flex items-center justify-center px-5">
-    <div class="island max-w-sm w-full p-6 text-center space-y-3">
-      <div id="linkstate-title" class="text-lg font-extrabold text-slate-900"></div>
-      <p id="linkstate-text" class="text-[13px] text-slate-600 leading-relaxed"></p>
-      <a id="linkstate-wa" href="#" target="_blank" rel="noopener noreferrer" class="hidden w-full text-center rounded-2xl bg-[#16A34A] hover:bg-[#15803D] text-white py-3 text-sm font-extrabold transition">Chat with us on WhatsApp ↗</a>
-    </div>
+    <main class="max-w-6xl mx-auto px-3.5 sm:px-6 pt-3 sm:pt-5">
+      <div class="grid lg:grid-cols-12 gap-5 lg:gap-7 items-start">
+
+        <!-- LEFT: ORDER CONFIRMATION RECEIPT + UNLOCKED LIVE PREVIEW -->
+        <section class="lg:col-span-5 lg:sticky lg:top-[76px] space-y-4">
+          <div class="island p-5 space-y-3.5 border-2 border-emerald-200/80">
+            <div class="flex items-center justify-between gap-2">
+              <span class="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 border border-emerald-200 px-3 py-1 text-[11px] font-extrabold text-emerald-800">
+                <span class="w-2 h-2 rounded-full bg-emerald-500 live-dot"></span>
+                Order Confirmation Ready
+              </span>
+              <span id="confirm-order-id" class="text-xs font-extrabold text-slate-400 tabular-nums">#WF-2026</span>
+            </div>
+
+            <div class="rounded-2xl bg-slate-50 border border-slate-200/80 p-3.5 space-y-2 text-xs">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-slate-500 font-medium">Recipient(s)</span>
+                <span id="confirm-summary-name" class="font-extrabold text-slate-900 text-right">Friend</span>
+              </div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-slate-500 font-medium">Tier &amp; Theme</span>
+                <span id="confirm-summary-tier" class="font-bold text-slate-800 text-right">Premium 3D · Midnight Aurora</span>
+              </div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-slate-500 font-medium">Format</span>
+                <span id="confirm-summary-format" class="font-bold text-slate-800">Story (9:16)</span>
+              </div>
+              <div class="flex items-center justify-between gap-2 pt-2 border-t border-slate-200/70">
+                <span class="text-slate-500 font-bold">Amount Verified</span>
+                <span id="confirm-summary-price" class="text-base font-extrabold text-emerald-700 tabular-nums">₹79</span>
+              </div>
+            </div>
+
+            <!-- Live Clean (Watermark-Free) Preview of the Card being Confirmed -->
+            <div id="confirm-frame-shell" class="builder-frame-shell bg-slate-100/85 border border-slate-200/70 rounded-[22px] p-3 min-h-[260px]">
+              <div id="confirm-aspect-box" class="aspect-card-box overflow-hidden">
+                <div id="confirm-card-stage" class="card-stage w-full h-full"></div>
+              </div>
+            </div>
+
+            <!-- Direct file downloads if owner wants to send video/PNG file directly on WhatsApp -->
+            <div class="grid grid-cols-2 gap-2 pt-1">
+              <button type="button" id="confirm-dl-video" class="rounded-xl bg-slate-900 hover:bg-slate-800 text-white py-2.5 px-3 text-xs font-extrabold flex items-center justify-center gap-1.5 cursor-pointer transition">
+                <span>⬇</span><span id="confirm-dl-video-label">Download Video</span>
+              </button>
+              <button type="button" id="confirm-dl-png" class="rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-900 py-2.5 px-3 text-xs font-extrabold flex items-center justify-center gap-1.5 cursor-pointer transition">
+                <span>🖼</span><span>Download PNG</span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- RIGHT: GENERATE & SHARE ORDER CONFIRMATION LINK TO CUSTOMER -->
+        <section class="lg:col-span-7 space-y-4">
+
+          <!-- Step A: Generated Unlocked Link(s) & 1-Tap WhatsApp Sender -->
+          <div class="island p-5 sm:p-6 space-y-4 border-2 border-slate-900/10">
+            <div>
+              <span class="text-[11px] font-extrabold uppercase tracking-wider text-emerald-700">Step 1 · Share to Customer on WhatsApp</span>
+              <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight text-slate-900 mt-0.5">Send Order Confirmation &amp; Unlocked Card</h1>
+              <p class="text-xs text-slate-500 mt-1">When a user comes to your WhatsApp directly to pay &amp; order, set their details below and tap the green button to send their unlocked, watermark-free card link.</p>
+            </div>
+
+            <!-- Optional customer phone number to send directly to their chat -->
+            <div>
+              <label for="confirm-customer-phone" class="block text-[11px] font-extrabold uppercase tracking-wider text-slate-500 mb-1">Customer WhatsApp Number (Optional — leave blank to pick chat in WhatsApp)</label>
+              <input id="confirm-customer-phone" type="tel" placeholder="e.g. 9876543210 or +91 98765 43210" class="w-full rounded-2xl border border-slate-200 bg-slate-50/70 px-4 py-2.5 text-sm font-bold text-slate-900 placeholder:text-slate-400 placeholder:font-medium focus:bg-white focus:border-slate-900 focus:outline-none transition" />
+            </div>
+
+            <!-- Generated Unlocked Card Link 1 -->
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between">
+                <span id="confirm-link-1-label" class="text-[11px] font-extrabold uppercase tracking-wider text-slate-500">Unlocked Clean Card Link (No Watermark)</span>
+                <a id="confirm-open-link-1" href="#" target="_blank" rel="noopener noreferrer" class="text-[11px] font-extrabold text-[#C81E3A] hover:underline">Open Clean Card ↗</a>
+              </div>
+              <div class="flex gap-2">
+                <input id="confirm-link-1-input" type="text" readonly class="flex-1 min-w-0 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 text-xs font-semibold text-slate-700 focus:outline-none" />
+                <button type="button" id="confirm-copy-link-1" class="rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-extrabold px-4 cursor-pointer transition shrink-0">Copy Link</button>
+              </div>
+            </div>
+
+            <!-- Generated Unlocked Card Link 2 (Only shown for 2-Card Bundle) -->
+            <div id="confirm-link-2-wrap" class="hidden space-y-1.5 pt-1">
+              <div class="flex items-center justify-between">
+                <span class="text-[11px] font-extrabold uppercase tracking-wider text-amber-800">Card 2 Unlocked Clean Link (Bundle)</span>
+                <a id="confirm-open-link-2" href="#" target="_blank" rel="noopener noreferrer" class="text-[11px] font-extrabold text-[#C81E3A] hover:underline">Open Card 2 ↗</a>
+              </div>
+              <div class="flex gap-2">
+                <input id="confirm-link-2-input" type="text" readonly class="flex-1 min-w-0 rounded-xl border border-amber-200 bg-amber-50/40 px-3 py-2.5 text-xs font-semibold text-slate-700 focus:outline-none" />
+                <button type="button" id="confirm-copy-link-2" class="rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-extrabold px-4 cursor-pointer transition shrink-0">Copy Link 2</button>
+              </div>
+            </div>
+
+            <!-- Primary Actions: Send on WhatsApp or Copy Confirmation Message -->
+            <div class="flex flex-col sm:flex-row gap-2.5 pt-1">
+              <button type="button" id="confirm-send-wa-btn" class="flex-1 rounded-2xl bg-[#16A34A] hover:bg-[#15803D] text-white py-3.5 px-5 text-sm font-extrabold tracking-tight flex items-center justify-center gap-2 shadow-md cursor-pointer transition active:scale-[0.99]">
+                <span>✅ Send Order Confirmation on WhatsApp ↗</span>
+              </button>
+              <button type="button" id="confirm-copy-msg-btn" class="rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-900 py-3.5 px-4 text-xs font-extrabold cursor-pointer transition whitespace-nowrap">
+                Copy Confirmation Message
+              </button>
+            </div>
+
+            <!-- Preview of the exact WhatsApp Confirmation Message that will be sent -->
+            <details class="group rounded-2xl border border-slate-200 bg-slate-50/70">
+              <summary class="cursor-pointer list-none [&::-webkit-details-marker]:hidden flex items-center justify-between px-4 py-2.5 text-xs font-bold text-slate-600">
+                <span>Preview message sent to customer</span>
+                <span class="text-[11px] text-slate-400">▼</span>
+              </summary>
+              <pre id="confirm-wa-msg-preview" class="whitespace-pre-wrap font-sans text-[11px] text-slate-600 px-4 pb-3.5 leading-relaxed"></pre>
+            </details>
+          </div>
+
+          <!-- Step B: Customize / Edit Customer Order Details -->
+          <div class="island p-5 sm:p-6 space-y-4">
+            <div class="flex items-center justify-between">
+              <h2 class="text-xs font-extrabold uppercase tracking-[0.12em] text-slate-500">Step 2 · Set / Edit Customer Order Details</h2>
+              <span class="text-[11px] font-semibold text-slate-400">Updates links live</span>
+            </div>
+
+            <!-- Tier selector -->
+            <div class="grid grid-cols-3 gap-2">
+              <button type="button" data-confirm-tier="standard" class="choice-card p-2.5 text-left">
+                <span class="block text-[10.5px] font-bold text-slate-500">Standard</span>
+                <span class="text-base font-extrabold text-slate-900">₹49</span>
+              </button>
+              <button type="button" data-confirm-tier="bundle" class="choice-card p-2.5 text-left">
+                <span class="block text-[10.5px] font-bold text-amber-700">2-Card Bundle</span>
+                <span class="text-base font-extrabold text-slate-900">₹89</span>
+              </button>
+              <button type="button" data-confirm-tier="premium" class="choice-card choice-card-premium is-selected p-2.5 text-left">
+                <span class="block text-[10.5px] font-bold text-[#C81E3A]">Premium 3D</span>
+                <span class="text-base font-extrabold text-slate-900">₹79</span>
+              </button>
+            </div>
+
+            <!-- Recipient Name(s) -->
+            <div class="grid sm:grid-cols-2 gap-3">
+              <div>
+                <label for="confirm-name-1" class="block text-[11px] font-bold text-slate-600 mb-1">Recipient Name (Card 1)</label>
+                <input id="confirm-name-1" type="text" maxlength="28" placeholder="Friend" class="w-full rounded-xl border border-slate-200 bg-slate-50/70 px-3.5 py-2.5 text-sm font-bold text-slate-900 focus:bg-white focus:border-slate-900 focus:outline-none" />
+              </div>
+              <div id="confirm-name-2-box" class="hidden">
+                <label for="confirm-name-2" class="block text-[11px] font-bold text-amber-800 mb-1">Recipient Name (Card 2 — Bundle)</label>
+                <input id="confirm-name-2" type="text" maxlength="28" placeholder="Colleague" class="w-full rounded-xl border border-amber-200 bg-amber-50/40 px-3.5 py-2.5 text-sm font-bold text-slate-900 focus:bg-white focus:border-slate-900 focus:outline-none" />
+              </div>
+            </div>
+
+            <!-- Theme & Format selects -->
+            <div class="grid sm:grid-cols-2 gap-3">
+              <div>
+                <label for="confirm-theme-select" class="block text-[11px] font-bold text-slate-600 mb-1">Card Theme (Card 1)</label>
+                <select id="confirm-theme-select" class="w-full rounded-xl border border-slate-200 bg-slate-50/70 px-3.5 py-2.5 text-sm font-bold text-slate-900 focus:bg-white focus:border-slate-900 focus:outline-none"></select>
+              </div>
+              <div id="confirm-theme-2-box" class="hidden">
+                <label for="confirm-theme-2-select" class="block text-[11px] font-bold text-amber-800 mb-1">Card 2 Theme (Bundle)</label>
+                <select id="confirm-theme-2-select" class="w-full rounded-xl border border-amber-200 bg-amber-50/40 px-3.5 py-2.5 text-sm font-bold text-slate-900 focus:bg-white focus:border-slate-900 focus:outline-none"></select>
+              </div>
+              <div>
+                <label for="confirm-format-select" class="block text-[11px] font-bold text-slate-600 mb-1">Format / Aspect Ratio</label>
+                <select id="confirm-format-select" class="w-full rounded-xl border border-slate-200 bg-slate-50/70 px-3.5 py-2.5 text-sm font-bold text-slate-900 focus:bg-white focus:border-slate-900 focus:outline-none">
+                  <option value="story">Story (9:16) — IG / WhatsApp Status</option>
+                  <option value="post">Post (4:5) — Instagram Feed</option>
+                  <option value="square">Square (1:1) — Universal</option>
+                  <option value="wide">Wide (16:9) — Desktop / Landscape</option>
+                </select>
+              </div>
+              <div>
+                <label for="confirm-msg-select" class="block text-[11px] font-bold text-slate-600 mb-1">Wish Message</label>
+                <select id="confirm-msg-select" class="w-full rounded-xl border border-slate-200 bg-slate-50/70 px-3.5 py-2.5 text-sm font-bold text-slate-900 focus:bg-white focus:border-slate-900 focus:outline-none">
+                  <option value="0">1. Warm &amp; Classic</option>
+                  <option value="1">2. Heartfelt &amp; Close</option>
+                  <option value="2">3. Executive &amp; Polished</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+        </section>
+      </div>
+    </main>
   </div>
 
   <!-- Global Toast -->
@@ -1558,20 +1870,29 @@
       },
       CURRENCY: '₹',
 
-      /* ---- PAYMENT SETTINGS (UPI + one-tap approval) -------------------------
-         1) UPI_ID          : your real UPI ID (customers pay to this, QR is auto-made)
-         2) UPI_PAYEE_NAME  : name shown in the customer's UPI app
-         3) OWNER_PUBLIC_KEY: open  <your-site>/?mode=owner  once, tap "Create my owner key",
-                              copy the public key it shows and paste it here, then re-upload.
-         4) SITE_URL        : optional, e.g. 'https://wishfold.in/' (blank = auto-detect)
-         5) ALLOW_LEGACY_KEY: keep false. true re-enables the old ?key=UNLOCK_KEY links,
-                              but that key is visible in page source so anyone could use it. */
-      UPI_ID: 'thakursahab@slc',
-      UPI_PAYEE_NAME: 'Wishfold',
-      OWNER_PUBLIC_KEY: 'BJS1KL8kl0aoS5A2WCTEwhoGURYVZelM88mEYHItx3slxK_FuEVkjp23Z-hJPMxyTQSLfeQwzfhpK6nK2TVAJo8',
-      SITE_URL: '',
-      DEFAULT_COUNTRY_CODE: '91',
-      ALLOW_LEGACY_KEY: false,
+      /* ------------------------------------------------------------------
+         PAYMENT SETTINGS — how customers pay you
+         • The Scan-and-Pay QR is generated AUTOMATICALLY from your UPI_ID
+           with the exact order amount pre-filled (works with any UPI app).
+         • Bank details are shown in the "Bank Transfer" checkout tab.
+         • SUPPORT_PHONE_DISPLAY is shown to customers who need help paying.
+         ------------------------------------------------------------------ */
+      PAYMENT: {
+        UPI_ID: 'thakursahab@slc',           // ← your UPI ID (QR below auto-fills the amount)
+        UPI_PAYEE_NAME: 'Wishfold Cards',    // payee name shown inside UPI apps
+        SUPPORT_PHONE_DISPLAY: '+91 78608 35486', // ← your contact number shown to buyers
+        /* Optional: paste a hosted image URL of YOUR existing QR (e.g. uploaded to
+           Netlify/Vercel/Imgur) to show your branded QR instead of the auto-generated one.
+           Leave '' to use the auto-generated QR built from UPI_ID above. */
+        UPI_QR_IMAGE_URL: '',
+        BANK: {
+          ACCOUNT_NAME: 'Your Account Holder Name',
+          ACCOUNT_NUMBER: '000000000000',
+          IFSC: 'ABCD0000000',
+          BANK_NAME: 'Your Bank Name',
+          BRANCH: 'Your Branch',
+        },
+      },
     };
 
     /* =========================================================================
@@ -1877,7 +2198,10 @@
         this.watermarked = opts.watermarked !== false;
         this.showPhaseChip = Boolean(opts.showPhaseChip);
         this.loopAfter = opts.loopAfter || 0; // seconds before auto-replay (used on hero mini demo)
+        this.onCycleComplete = opts.onCycleComplete || null;
+        this.cycleFired = false;
         this.tier = opts.tier || 'premium';
+        this.cycleMark = this.tier === 'premium' ? 7.3 : 4.6;
         this.theme = opts.theme || 'aurora';
         this.name = sanitizeName(opts.name, 'Friend');
         this.message = opts.message || WISH_MESSAGES[0].text;
@@ -1968,6 +2292,69 @@
         if (!flag) this.lastTime = performance.now();
       }
 
+      /* Remove the diagonal PREVIEW watermark (called once payment is unlocked) */
+      removeWatermark() {
+        this.watermarked = false;
+        const wm = this.container.querySelector('.wm-overlay');
+        if (wm) wm.remove();
+      }
+
+      getCanvas() {
+        if (this.mode === 'premium' && this.three) return this.three.renderer.domElement;
+        if (this.mode === 'standard' && this.twoD) return this.twoD.canvas;
+        return null;
+      }
+
+      /* Capture a crisp PNG — for premium 3D we freeze at the Grand Reveal moment */
+      capturePNG() {
+        const canvas = this.getCanvas();
+        if (!canvas) return null;
+        if (this.mode === 'premium' && this.three) {
+          const prev = this.elapsed;
+          this.elapsed = 7.45;
+          this.renderPremium3D(7.45, 0.016);
+          const url = canvas.toDataURL('image/png');
+          this.elapsed = prev;
+          return url;
+        }
+        return canvas.toDataURL('image/png');
+      }
+
+      /* Record the full personalized animation to a downloadable WebM video */
+      async recordVideo(durationSec = 9.5, onProgress = null) {
+        const canvas = this.getCanvas();
+        if (!canvas || typeof canvas.captureStream !== 'function' || typeof MediaRecorder === 'undefined') return null;
+        let rec;
+        try {
+          const stream = canvas.captureStream(30);
+          const mime = (typeof MediaRecorder.isTypeSupported === 'function' && MediaRecorder.isTypeSupported('video/webm;codecs=vp9'))
+            ? 'video/webm;codecs=vp9'
+            : 'video/webm';
+          rec = new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: 6500000 });
+          const chunks = [];
+          rec.ondataavailable = (e) => { if (e.data && e.data.size) chunks.push(e.data); };
+          const stopped = new Promise((res) => { rec.onstop = () => res(new Blob(chunks, { type: 'video/webm' })); });
+          this.setPaused(false);
+          this.replay(); // restart from 0 so the recording captures the whole story
+          rec.start(250);
+          const t0 = performance.now();
+          await new Promise((res) => {
+            const step = () => {
+              const el = (performance.now() - t0) / 1000;
+              if (onProgress) onProgress(clamp(el / durationSec));
+              if (el >= durationSec) res();
+              else requestAnimationFrame(step);
+            };
+            step();
+          });
+          rec.stop();
+          stream.getTracks().forEach((tr) => tr.stop());
+          return await stopped;
+        } catch (_) {
+          return null;
+        }
+      }
+
       teardownEngine() {
         if (this.rafId) {
           cancelAnimationFrame(this.rafId);
@@ -2055,6 +2442,10 @@
           const dt = Math.min((now - this.lastTime) / 1000, 0.05);
           this.lastTime = now;
           this.elapsed += dt;
+          if (!this.cycleFired && this.elapsed >= this.cycleMark) {
+            this.cycleFired = true;
+            if (this.onCycleComplete) this.onCycleComplete();
+          }
           if (this.mode === 'premium') {
             if (this.loopAfter > 0 && this.elapsed >= this.loopAfter) {
               this.replay();
@@ -2063,7 +2454,6 @@
           } else {
             this.renderStandard2D(this.elapsed, dt);
           }
-          if (this.onFrame) this.onFrame(this.elapsed); // used only by the paid-download exporter
         };
         this.rafId = requestAnimationFrame(tick);
       }
@@ -2392,7 +2782,7 @@
          ----------------------------------------------------------------------- */
       initPremium3D() {
         const theme = PREMIUM_THEMES[this.theme] || PREMIUM_THEMES.aurora;
-        const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false, powerPreference: 'high-performance' });
+        const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false, powerPreference: 'high-performance', preserveDrawingBuffer: true });
         renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
         renderer.outputColorSpace = THREE.SRGBColorSpace;
         renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -3432,715 +3822,118 @@
     }
 
     /* =========================================================================
-       PAYMENT, ORDER & SIGNED UNLOCK LINKS (UPI + one-tap owner approval)
-       -------------------------------------------------------------------------
-       Flow: customer pays by UPI -> taps "I've Paid" (WhatsApp message to owner
-       carrying an approve link) -> owner opens that link, checks the payment and
-       taps ONE button -> a signed link is sent to the customer. The signature is
-       made with the owner's private key (kept only in the owner's browser); the
-       site only holds the PUBLIC key, so nobody can forge an unlock link.
-       The unlocked link lets the customer download ONLY the format they ordered
-       (video + image) and their order receipt.
+       DOWNLOAD HELPERS (VIDEO / PNG EXPORT OF THE PERSONALIZED CARD)
        ========================================================================= */
-    const b64u = {
-      enc(bytes) {
-        let s = '';
-        bytes.forEach((b) => { s += String.fromCharCode(b); });
-        return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
-      },
-      dec(str) {
-        let s = String(str).replace(/-/g, '+').replace(/_/g, '/');
-        while (s.length % 4) s += '=';
-        const bin = atob(s);
-        return Uint8Array.from(bin, (c) => c.charCodeAt(0));
-      },
-    };
-    const encJSON = (o) => b64u.enc(new TextEncoder().encode(JSON.stringify(o)));
-    const decJSON = (s) => JSON.parse(new TextDecoder().decode(b64u.dec(s)));
-    const hasCrypto = () => !!(window.crypto && window.crypto.subtle);
-    const ECDSA_KEY = { name: 'ECDSA', namedCurve: 'P-256' };
-    const ECDSA_ALGO = { name: 'ECDSA', hash: 'SHA-256' };
-    const OWNER_LS_KEY = 'wf_owner_jwk';
+    const slugifyName = (raw) =>
+      String(raw || 'friend').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '').slice(0, 24) || 'friend';
 
-    function siteBase() {
-      if (APP_CONFIG.SITE_URL) return APP_CONFIG.SITE_URL.split('?')[0].split('#')[0];
-      return window.location.href.split('?')[0].split('#')[0];
-    }
-
-    function normalizePhone(raw) {
-      let d = String(raw || '').replace(/\D/g, '');
-      if (d.length === 11 && d[0] === '0') d = d.slice(1);
-      if (d.length === 10) d = APP_CONFIG.DEFAULT_COUNTRY_CODE + d;
-      return d.slice(0, 15);
-    }
-
-    function prettyPhone(d) {
-      return d.length === 12 ? `+${d.slice(0, 2)} ${d.slice(2, 7)} ${d.slice(7)}` : (d ? `+${d}` : '');
-    }
-
-    function newOrderId() {
-      const rnd = Math.random().toString(36).slice(2, 5).toUpperCase();
-      return `WF-${Date.now().toString(36).toUpperCase().slice(-5)}${rnd}`;
-    }
-
-    function normalizeOrder(o) {
-      o = o || {};
-      const tier = ['standard', 'bundle', 'premium'].includes(o.tier) ? o.tier : 'premium';
-      const n = tier === 'bundle' ? 2 : 1;
-      const cat = tier === 'premium' ? PREMIUM_THEMES : STANDARD_THEMES;
-      const th = [];
-      const nm = [];
-      for (let i = 0; i < n; i++) {
-        const def = tier === 'premium' ? 'aurora' : (i ? 'snowy-night' : 'classic-red');
-        th.push(cat[(o.th || [])[i]] ? o.th[i] : def);
-        nm.push(sanitizeName((o.nm || [])[i], i ? 'Colleague' : 'Friend'));
-      }
-      return {
-        id: String(o.id || '').replace(/[^A-Za-z0-9-]/g, '').slice(0, 24) || 'WF-UNKNOWN',
-        tier,
-        th,
-        nm,
-        f: FORMATS[o.f] ? o.f : 'story',
-        m: clamp(parseInt(o.m, 10) || 0, 0, WISH_MESSAGES.length - 1),
-        ts: Number(o.ts) || Date.now(),
-        ph: String(o.ph || '').replace(/\D/g, '').slice(0, 15),
-        ap: Number(o.ap) || 0,
-        a: Number(o.a) || 0,
-      };
-    }
-
-    const orderPrice = (o) => APP_CONFIG.PRICES[o.tier];
-    const tierLabel = (o) => (o.tier === 'premium' ? 'Premium 3D Santa Story' : o.tier === 'bundle' ? '2-Card Standard Bundle' : 'Standard Animated Card');
-    const themeNameOf = (o, i) => (o.tier === 'premium' ? PREMIUM_THEMES : STANDARD_THEMES)[o.th[i]].name;
-    const fmtDate = (ms) => new Date(ms).toLocaleString('en-IN', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
-
-    function buildUpiLink(o) {
-      const q = new URLSearchParams({
-        pa: APP_CONFIG.UPI_ID,
-        pn: APP_CONFIG.UPI_PAYEE_NAME,
-        am: orderPrice(o).toFixed(2),
-        cu: 'INR',
-        tn: `${APP_CONFIG.BRAND_NAME} ${o.id}`,
-      });
-      return `upi://pay?${q.toString().replace(/\+/g, '%20')}`;
-    }
-
-    function renderUpiQr(target, text) {
-      try {
-        const qr = qrcode(0, 'M');
-        qr.addData(text);
-        qr.make();
-        target.innerHTML = qr.createSvgTag({ scalable: true, margin: 0, cellSize: 4 });
-        const svg = target.querySelector('svg');
-        if (svg) { svg.style.width = '100%'; svg.style.height = '100%'; }
-      } catch (_) {
-        target.textContent = 'QR unavailable — use the UPI ID below';
-      }
-    }
-
-    async function verifySignedOrder(v, s) {
-      if (!APP_CONFIG.OWNER_PUBLIC_KEY || !hasCrypto()) throw new Error('setup');
-      const key = await crypto.subtle.importKey('raw', b64u.dec(APP_CONFIG.OWNER_PUBLIC_KEY), ECDSA_KEY, false, ['verify']);
-      const ok = await crypto.subtle.verify(ECDSA_ALGO, key, b64u.dec(s), new TextEncoder().encode(v));
-      if (!ok) throw new Error('bad-signature');
-      return normalizeOrder(decJSON(v));
-    }
-
-    function saveBlob(blob, filename) {
+    const saveBlob = (blob, filename) => {
+      const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
+      a.href = url;
       a.download = filename;
       document.body.appendChild(a);
       a.click();
       a.remove();
-      setTimeout(() => URL.revokeObjectURL(a.href), 5000);
-    }
-    const safeFilePart = (s) => String(s).replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-+|-+$/g, '').slice(0, 24) || 'card';
-
-    function showLinkState(title, text, withWhatsApp) {
-      document.getElementById('view-linkstate').classList.remove('hidden');
-      document.getElementById('linkstate-title').textContent = title;
-      document.getElementById('linkstate-text').textContent = text;
-      const wa = document.getElementById('linkstate-wa');
-      wa.classList.toggle('hidden', !withWhatsApp);
-      wa.href = `https://wa.me/${APP_CONFIG.WHATSAPP_NUMBER}`;
-    }
-
-    /* -------------------------------------------------------------------------
-       OWNER PAGE  (?mode=owner)  — key setup + one-tap approve
-       ------------------------------------------------------------------------- */
-    async function bootOwner(params) {
-      const $ = (id) => document.getElementById(id);
-      $('view-owner').classList.remove('hidden');
-      document.title = `Owner — ${APP_CONFIG.BRAND_NAME}`;
-
-      const keyStatus = $('owner-key-status');
-      const keyHelp = $('owner-key-help');
-      const genBtn = $('owner-generate');
-      if (!hasCrypto()) {
-        keyStatus.textContent = 'Not supported';
-        keyStatus.className = 'text-[11px] font-bold text-rose-700';
-        keyHelp.textContent = 'This page must be opened on your https:// website (or localhost). Open the hosted link in Chrome or Safari.';
-        genBtn.classList.add('hidden');
-        return;
-      }
-
-      let priv = null;
-      let pub = '';
-      let jwkText = '';
-      const copy = async (txt, okMsg) => {
-        try { await navigator.clipboard.writeText(txt); showToast(okMsg); } catch (_) { showToast('Long-press the text to copy it.'); }
-      };
-      const loadJwk = async (jwk) => {
-        priv = await crypto.subtle.importKey('jwk', { kty: jwk.kty, crv: jwk.crv, x: jwk.x, y: jwk.y, d: jwk.d, ext: true, key_ops: ['sign'] }, ECDSA_KEY, true, ['sign']);
-        const x = b64u.dec(jwk.x);
-        const y = b64u.dec(jwk.y);
-        const raw = new Uint8Array(65);
-        raw[0] = 4; raw.set(x, 1); raw.set(y, 33);
-        pub = b64u.enc(raw);
-        jwkText = JSON.stringify({ kty: jwk.kty, crv: jwk.crv, x: jwk.x, y: jwk.y, d: jwk.d });
-      };
-      try {
-        const saved = localStorage.getItem(OWNER_LS_KEY);
-        if (saved) await loadJwk(JSON.parse(saved));
-      } catch (_) { priv = null; }
-
-      let order = null;
-      const approveBtn = $('owner-approve-btn');
-      const keyReady = () => !!priv && pub === APP_CONFIG.OWNER_PUBLIC_KEY;
-
-      const refresh = () => {
-        $('owner-pub-wrap').classList.toggle('hidden', !priv);
-        $('owner-backup').classList.toggle('hidden', !priv);
-        $('owner-pub').value = pub;
-        genBtn.textContent = priv ? 'Create a new key (replaces old)' : 'Create my owner key';
-        if (!priv) {
-          keyStatus.textContent = 'No key on this device';
-          keyStatus.className = 'text-[11px] font-bold text-amber-700';
-          keyHelp.textContent = 'One-time setup: tap "Create my owner key", copy the public key it shows into OWNER_PUBLIC_KEY in index.html, and upload the site again. Already have a key? Restore it below.';
-        } else if (pub === APP_CONFIG.OWNER_PUBLIC_KEY) {
-          keyStatus.textContent = 'Active ✓';
-          keyStatus.className = 'text-[11px] font-bold text-emerald-700';
-          keyHelp.textContent = 'All set. When a customer pays, open the approve link from their WhatsApp message and tap the green button.';
-        } else {
-          keyStatus.textContent = 'Not in site yet';
-          keyStatus.className = 'text-[11px] font-bold text-amber-700';
-          keyHelp.textContent = 'Paste the public key below into OWNER_PUBLIC_KEY in index.html and upload the site again. Until then customers\' links will not open.';
-        }
-        if (order) {
-          approveBtn.disabled = !keyReady();
-          approveBtn.classList.toggle('opacity-50', !keyReady());
-          approveBtn.textContent = keyReady() ? '✅ Payment received — Approve & send' : 'Set up your owner key first ↓';
-        }
-      };
-
-      genBtn.addEventListener('click', async () => {
-        if (priv && !window.confirm('This replaces your current key. Links already sent to customers will stop working. Continue?')) return;
-        const pair = await crypto.subtle.generateKey(ECDSA_KEY, true, ['sign', 'verify']);
-        const jwk = await crypto.subtle.exportKey('jwk', pair.privateKey);
-        try { localStorage.setItem(OWNER_LS_KEY, JSON.stringify(jwk)); } catch (_) { showToast('Could not save the key in this browser — copy the backup now.'); }
-        await loadJwk(jwk);
-        refresh();
-        showToast('Owner key created. Copy the public key into index.html.');
-      });
-      $('owner-copy-pub').addEventListener('click', () => copy(pub, 'Public key copied'));
-      $('owner-backup').addEventListener('click', () => copy(jwkText, 'Key backup copied — keep it private'));
-      $('owner-restore-btn').addEventListener('click', async () => {
-        try {
-          const jwk = JSON.parse($('owner-restore-text').value.trim());
-          await loadJwk(jwk);
-          try { localStorage.setItem(OWNER_LS_KEY, jwkText); } catch (_) { /* ignore */ }
-          refresh();
-          showToast('Key restored');
-        } catch (_) { showToast('That backup is not valid.'); }
-      });
-
-      // Approve panel (only when opened from a customer's order link)
-      const raw = params.get('o');
-      if (raw) {
-        try { order = normalizeOrder(decJSON(raw)); } catch (_) { order = null; }
-      }
-      if (order) {
-        $('owner-approve').classList.remove('hidden');
-        $('owner-order-id').textContent = order.id;
-        const rows = [
-          ['Plan', tierLabel(order)],
-          ...order.nm.map((n, i) => [order.tier === 'bundle' ? `Card ${i + 1}` : 'Card', `${n} — ${themeNameOf(order, i)}`]),
-          ['Format', FORMATS[order.f].label],
-          ['Customer WhatsApp', order.ph ? prettyPhone(order.ph) : 'not given (reply in chat)'],
-          ['Ordered at', fmtDate(order.ts)],
-        ];
-        $('owner-order-rows').innerHTML = rows.map(([k, v]) => `<div class="flex justify-between gap-4"><dt class="text-slate-500 font-medium">${escapeHtml(k)}</dt><dd class="font-bold text-slate-900 text-right">${escapeHtml(v)}</dd></div>`).join('');
-        $('owner-amount').textContent = `${APP_CONFIG.CURRENCY}${orderPrice(order)}`;
-
-        approveBtn.addEventListener('click', async () => {
-          if (!keyReady()) return;
-          approveBtn.disabled = true;
-          const final = { ...order, ap: Date.now(), a: orderPrice(order) };
-          const v = encJSON({ id: final.id, tier: final.tier, th: final.th, nm: final.nm, f: final.f, m: final.m, ts: final.ts, ph: final.ph, ap: final.ap, a: final.a });
-          const sig = await crypto.subtle.sign(ECDSA_ALGO, priv, new TextEncoder().encode(v));
-          const s = b64u.enc(new Uint8Array(sig));
-          const links = final.nm.map((_, i) => `${siteBase()}?v=${v}&s=${s}&c=${i}`);
-          const lines = [`Hi! 🎄 Payment received ✅ — thank you for choosing ${APP_CONFIG.BRAND_NAME}.`, `Order ID: ${final.id}`, ''];
-          if (links.length === 1) {
-            lines.push('Your card link (download your card & receipt from here):', links[0]);
-          } else {
-            links.forEach((l, i) => { lines.push(`Card ${i + 1} — ${final.nm[i]}:`, l, ''); });
-            lines.push('Open each link to download your cards & receipt.');
-          }
-          const msg = lines.join('\n');
-          const waUrl = `https://wa.me/${final.ph || ''}?text=${encodeURIComponent(msg)}`;
-          const res = $('owner-result');
-          res.classList.remove('hidden');
-          res.innerHTML = `
-            <div class="rounded-2xl bg-emerald-50 border border-emerald-200 px-3.5 py-2.5 text-[12.5px] font-bold text-emerald-800">Approved ✓ — now send the link to the customer</div>
-            <a id="owner-send-wa" href="${waUrl}" target="_blank" rel="noopener noreferrer" class="block w-full text-center rounded-2xl bg-[#16A34A] hover:bg-[#15803D] text-white py-3.5 text-sm font-extrabold transition">${final.ph ? `Send on WhatsApp to ${escapeHtml(prettyPhone(final.ph))} ↗` : 'Choose chat & send on WhatsApp ↗'}</a>
-            <div class="flex gap-2">
-              <button type="button" id="owner-copy-msg" class="flex-1 rounded-xl bg-slate-100 hover:bg-slate-200/80 text-slate-800 py-2.5 text-xs font-bold cursor-pointer transition">Copy message</button>
-              <a href="${links[0]}" target="_blank" rel="noopener noreferrer" class="flex-1 text-center rounded-xl bg-slate-100 hover:bg-slate-200/80 text-slate-800 py-2.5 text-xs font-bold transition">Preview customer page ↗</a>
-            </div>`;
-          approveBtn.classList.add('hidden');
-          $('owner-copy-msg').addEventListener('click', () => copy(msg, 'Message copied'));
-        });
-      }
-      refresh();
-    }
-
-    /* -------------------------------------------------------------------------
-       PAID DOWNLOADS: card video / card image (ordered format only) + receipt
-       ------------------------------------------------------------------------- */
-    const EXPORT_SIZES = {
-      story:  { W: 720,  H: 1280, cw: 360, ch: 640 },
-      post:   { W: 864,  H: 1080, cw: 384, ch: 480 },
-      square: { W: 1080, H: 1080, cw: 420, ch: 420 },
-      wide:   { W: 1280, H: 720,  cw: 640, ch: 360 },
-    };
-    const TITLE_GRADIENTS = {
-      aurora:  { stops: ['#FFFFFF', '#CFFAFE', '#7DD3FC'], glow: 'rgba(56,189,248,0.65)', dark: 'rgba(4,12,30,0.9)', glowBlur: 18 },
-      velvet:  { stops: ['#FFFDF5', '#FDE68A', '#D99B38'], glow: 'rgba(245,180,65,0.72)', dark: 'rgba(38,5,12,0.95)', glowBlur: 20 },
-      crystal: { stops: ['#FFFFFF', '#E0F2FE', '#BAE6FD'], glow: 'rgba(186,230,253,0.8)', dark: 'rgba(12,30,56,0.85)', glowBlur: 20 },
+      setTimeout(() => URL.revokeObjectURL(url), 5000);
     };
 
-    function roundRectPath(ctx, x, y, w, h, r) {
-      ctx.beginPath();
-      ctx.moveTo(x + r, y);
-      ctx.arcTo(x + w, y, x + w, y + h, r);
-      ctx.arcTo(x + w, y + h, x, y + h, r);
-      ctx.arcTo(x, y + h, x, y, r);
-      ctx.arcTo(x, y, x + w, y, r);
-      ctx.closePath();
-    }
+    const saveDataUrl = (dataUrl, filename) => {
+      const a = document.createElement('a');
+      a.href = dataUrl;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+    };
 
-    function parseTextShadow(str) {
-      if (!str || str === 'none') return null;
-      const m = str.match(/^(.+\))\s+(-?[\d.]+)px\s+(-?[\d.]+)px\s+([\d.]+)px/);
-      return m ? { color: m[1], x: +m[2], y: +m[3], blur: +m[4] } : null;
-    }
+    // Bind Video + PNG download buttons to any CardRenderer instance
+    const wireCardDownloads = (getRenderer, opts) => {
+      let recording = false;
 
-    // Reads the real browser layout of one text element and returns its visual lines.
-    function measureLines(el, hostRect) {
-      const node = el.firstChild;
-      if (!node || node.nodeType !== 3) return [];
-      const txt = node.textContent;
-      const range = document.createRange();
-      const lines = [];
-      let pendingSpace = false;
-      for (let i = 0; i < txt.length; i++) {
-        if (/\s/.test(txt[i])) { pendingSpace = true; continue; }
-        range.setStart(node, i);
-        range.setEnd(node, i + 1);
-        const r = range.getBoundingClientRect();
-        let line = lines[lines.length - 1];
-        if (!line || Math.abs(r.top - line.top) > r.height * 0.5) {
-          line = { text: '', top: r.top, bottom: r.bottom, left: r.left, right: r.right };
-          lines.push(line);
-          pendingSpace = false;
-        }
-        if (pendingSpace) line.text += ' ';
-        pendingSpace = false;
-        line.text += txt[i];
-        line.left = Math.min(line.left, r.left);
-        line.right = Math.max(line.right, r.right);
-        line.bottom = Math.max(line.bottom, r.bottom);
-      }
-      return lines.map((l) => ({ text: l.text, cx: (l.left + l.right) / 2 - hostRect.left, top: l.top - hostRect.top, bottom: l.bottom - hostRect.top }));
-    }
-
-    function captureTextLayout(rend, host) {
-      const hostRect = host.getBoundingClientRect();
-      const inner = rend.revealInnerEl;
-      let saved = null;
-      if (inner) {
-        saved = [inner.style.transform, inner.style.opacity, rend.msgEl ? rend.msgEl.style.opacity : ''];
-        inner.style.transform = 'none';
-        inner.style.opacity = '1';
-        if (rend.msgEl) rend.msgEl.style.opacity = '1';
-      }
-      const mk = (el, kind) => {
-        const cs = getComputedStyle(el);
-        return {
-          kind,
-          font: `${cs.fontStyle} ${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`,
-          size: parseFloat(cs.fontSize),
-          color: cs.color,
-          shadow: parseTextShadow(cs.textShadow),
-          spacing: parseFloat(cs.letterSpacing) || 0,
-          upper: cs.textTransform === 'uppercase',
-          lines: measureLines(el, hostRect),
-        };
+      const downloadPNG = () => {
+        const r = getRenderer();
+        if (!r || recording) return;
+        const url = r.capturePNG();
+        if (!url) { showToast('Preview still loading — try again in a second.'); return; }
+        saveDataUrl(url, `wishfold-christmas-${slugifyName(opts.getName())}-${opts.getTheme()}.png`);
+        showToast('Image downloaded — attach it on WhatsApp to send! 🎉');
       };
-      const items = [];
-      if (rend.kickerEl) items.push(mk(rend.kickerEl, 'kicker'));
-      if (rend.titleLeadEl) items.push(mk(rend.titleLeadEl, 'lead'));
-      if (rend.titleNameEl) items.push(mk(rend.titleNameEl, 'name'));
-      if (rend.msgEl) items.push(mk(rend.msgEl, 'msg'));
-      let origin = null;
-      if (inner) {
-        const r = inner.getBoundingClientRect();
-        origin = { x: r.left + r.width / 2 - hostRect.left, y: r.bottom - hostRect.top };
-        inner.style.transform = saved[0];
-        inner.style.opacity = saved[1];
-        if (rend.msgEl) rend.msgEl.style.opacity = saved[2];
-      }
-      return { items, origin };
-    }
 
-    function drawLayoutText(ctx, layout, premiumTheme, t) {
-      ctx.textBaseline = 'middle';
-      ctx.textAlign = 'center';
-      let alpha = 1;
-      let msgAlpha = 1;
-      ctx.save();
-      if (layout.origin) {
-        if (t < 5.75) { ctx.restore(); return; }
-        const rp = clamp((t - 5.75) / 1.05);
-        const eased = easeOutBack(rp, 1.2);
-        const floatY = t > 6.8 ? Math.sin((t - 6.8) * 1.9) * 4.5 : 0;
-        const y = lerp(82, 0, eased) + floatY;
-        const sc = lerp(0.32, 1, eased);
-        alpha = clamp(rp * 1.65);
-        msgAlpha = clamp((t - 6.45) / 0.65);
-        ctx.translate(layout.origin.x, layout.origin.y + y);
-        ctx.scale(sc, sc);
-        ctx.translate(-layout.origin.x, -layout.origin.y);
-      }
-      const grad = premiumTheme ? TITLE_GRADIENTS[premiumTheme] : null;
-      layout.items.forEach((it) => {
-        ctx.font = it.font;
-        it.lines.forEach((ln) => {
-          const cy = (ln.top + ln.bottom) / 2;
-          const text = it.upper ? ln.text.toUpperCase() : ln.text;
-          const a = it.kind === 'msg' ? alpha * msgAlpha : alpha;
-          const paint = (fill, shadow) => {
-            ctx.globalAlpha = a;
-            ctx.fillStyle = fill;
-            if (shadow) {
-              ctx.shadowColor = shadow.color; ctx.shadowBlur = shadow.blur; ctx.shadowOffsetX = shadow.x || 0; ctx.shadowOffsetY = shadow.y || 0;
-            } else {
-              ctx.shadowColor = 'transparent'; ctx.shadowBlur = 0; ctx.shadowOffsetX = 0; ctx.shadowOffsetY = 0;
-            }
-            if (it.spacing > 0) {
-              const widths = [...text].map((ch) => ctx.measureText(ch).width + it.spacing);
-              const total = widths.reduce((p, c) => p + c, 0);
-              let x = ln.cx - total / 2;
-              ctx.textAlign = 'left';
-              [...text].forEach((ch, i) => { ctx.fillText(ch, x, cy); x += widths[i]; });
-              ctx.textAlign = 'center';
-            } else {
-              ctx.fillText(text, ln.cx, cy);
-            }
-          };
-          let fill = it.color;
-          if (grad && (it.kind === 'lead' || it.kind === 'name')) {
-            const g = ctx.createLinearGradient(0, ln.top, 0, ln.bottom);
-            g.addColorStop(0, grad.stops[0]); g.addColorStop(0.52, grad.stops[1]); g.addColorStop(1, grad.stops[2]);
-            fill = g;
-            paint(fill, { color: grad.glow, blur: grad.glowBlur, x: 0, y: 4 });
-            paint(fill, { color: grad.dark, blur: 2, x: 0, y: 1 });
-          } else {
-            paint(fill, it.shadow);
-          }
+      const downloadVideo = async () => {
+        const r = getRenderer();
+        if (!r || recording) return;
+        recording = true;
+        const dur = r.tier === 'premium' ? 9.5 : 7;
+        if (opts.onVideoState) opts.onVideoState('Starting…');
+        const blob = await r.recordVideo(dur, (p) => {
+          if (opts.onVideoState) opts.onVideoState(`Recording ${Math.round(p * 100)}%`);
         });
-      });
-      ctx.restore();
-    }
-
-    function drawFrameDecor(ctx, themeId, W, H, k) {
-      if (themeId !== 'crystal' && themeId !== 'velvet') return;
-      const inset = (themeId === 'crystal' ? 10 : 11) * k;
-      const x = inset; const y = inset; const w = W - inset * 2; const h = H - inset * 2; const r = 18 * k;
-      const glow = themeId === 'crystal' ? ['rgba(186,230,253,0.6)', 28] : ['rgba(245,158,11,0.32)', 42];
-      ctx.save();
-      roundRectPath(ctx, x, y, w, h, r);
-      ctx.clip();
-      ctx.shadowColor = glow[0];
-      ctx.shadowBlur = glow[1] * k;
-      ctx.shadowOffsetX = 20000;
-      ctx.lineWidth = 8 * k;
-      ctx.strokeStyle = '#fff';
-      ctx.translate(-20000, 0);
-      roundRectPath(ctx, x, y, w, h, r);
-      ctx.stroke();
-      ctx.restore();
-      ctx.save();
-      ctx.lineWidth = (themeId === 'crystal' ? 1.5 : 1) * k;
-      ctx.strokeStyle = themeId === 'crystal' ? 'rgba(224,242,254,0.52)' : 'rgba(251,211,141,0.34)';
-      roundRectPath(ctx, x, y, w, h, r);
-      ctx.stroke();
-      ctx.restore();
-    }
-
-    // Renders the ordered card OFFSCREEN at the ordered format only. kind: 'video' | 'image'
-    async function exportCard(order, cardIdx, kind, onStatus) {
-      const dim = EXPORT_SIZES[order.f];
-      const { W, H, cw, ch } = dim;
-      const k = W / cw;
-      const isPrem = order.tier === 'premium';
-      const theme = order.th[cardIdx];
-      try { await document.fonts.ready; } catch (_) { /* ignore */ }
-
-      const host = document.createElement('div');
-      host.className = 'card-stage';
-      host.style.cssText = `position:fixed;left:-20000px;top:0;width:${cw}px;height:${ch}px;pointer-events:none;`;
-      document.body.appendChild(host);
-      const rend = new CardRenderer(host, {
-        watermarked: false, showPhaseChip: false,
-        tier: isPrem ? 'premium' : 'standard', theme,
-        name: order.nm[cardIdx], message: WISH_MESSAGES[order.m].text,
-      });
-      rend.paused = true;
-
-      // Render the card canvases at export resolution instead of screen resolution
-      const origResize = rend.handleResize.bind(rend);
-      const applyScale = () => {
-        if (rend.three) rend.three.renderer.setPixelRatio(k);
-        origResize();
-        if (rend.twoD) {
-          rend.twoD.dpr = k;
-          rend.twoD.canvas.width = Math.round(cw * k);
-          rend.twoD.canvas.height = Math.round(ch * k);
+        recording = false;
+        if (opts.onVideoState) opts.onVideoState(null);
+        if (!blob) {
+          downloadPNG(); // browser can't record canvas → high-quality image fallback
+          showToast('Video export not supported in this browser — saved a high-quality image instead.');
+          return;
         }
+        saveBlob(blob, `wishfold-christmas-${slugifyName(opts.getName())}-${opts.getTheme()}.webm`);
+        showToast('Video downloaded — send it on WhatsApp, Instagram or Email! 🎄');
       };
-      rend.handleResize = applyScale;
-      applyScale();
-      await new Promise((r) => setTimeout(r, 120));
-      applyScale();
 
-      const layout = captureTextLayout(rend, host);
-      const out = document.createElement('canvas');
-      out.width = W; out.height = H;
-      const octx = out.getContext('2d');
-      const src = () => (rend.three ? rend.three.renderer.domElement : rend.twoD.canvas);
-      const drawFrame = (t) => {
-        octx.setTransform(1, 0, 0, 1, 0, 0);
-        octx.globalAlpha = 1;
-        octx.fillStyle = '#091124';
-        octx.fillRect(0, 0, W, H);
-        octx.drawImage(src(), 0, 0, W, H);
-        drawFrameDecor(octx, isPrem ? theme : '', W, H, k);
-        octx.save();
-        octx.scale(k, k);
-        drawLayoutText(octx, layout, isPrem ? theme : null, isPrem ? t : 99);
-        octx.restore();
-      };
-      const cleanup = () => { rend.onFrame = null; rend.destroy(); host.remove(); };
-      const toBlob = (type) => new Promise((res) => out.toBlob(res, type, 0.95));
-
-      try {
-        if (kind === 'image') {
-          // fast-forward the animation to its final "reveal" moment, then snapshot
-          const target = isPrem ? 9.2 : 3;
-          const step = 0.05;
-          let t = 0;
-          let n = 0;
-          while (t < target) {
-            t += step;
-            rend.elapsed = t;
-            if (rend.mode === 'premium') rend.renderPremium3D(t, step); else rend.renderStandard2D(t, step);
-            if (++n % 25 === 0) { onStatus && onStatus(`Preparing ${Math.min(99, Math.round((t / target) * 100))}%`); await new Promise((r) => setTimeout(r, 0)); }
-          }
-          drawFrame(isPrem ? t : 99);
-          const blob = await toBlob('image/png');
-          return { blob, ext: 'png' };
-        }
-
-        // video: record the offscreen card playing in real time
-        const mimes = ['video/mp4;codecs=avc1.42E01E', 'video/mp4', 'video/webm;codecs=vp9', 'video/webm;codecs=vp8', 'video/webm'];
-        const mime = window.MediaRecorder ? mimes.find((m) => MediaRecorder.isTypeSupported(m)) : null;
-        if (!mime || !out.captureStream) {
-          const e = new Error('no-video'); e.code = 'no-video'; throw e;
-        }
-        const D = isPrem ? 11 : 8;
-        const rec = new MediaRecorder(out.captureStream(30), { mimeType: mime, videoBitsPerSecond: 6000000 });
-        const chunks = [];
-        rec.ondataavailable = (e) => { if (e.data && e.data.size) chunks.push(e.data); };
-        await new Promise((resolve, reject) => {
-          rec.onstop = resolve;
-          rec.onerror = (e) => reject(e.error || e);
-          rec.start(250);
-          rend.replay();
-          rend.onFrame = (t) => {
-            drawFrame(t);
-            onStatus && onStatus(`Recording ${Math.min(99, Math.round((t / D) * 100))}%`);
-            if (t >= D) { rend.onFrame = null; rec.stop(); }
-          };
-          rend.setPaused(false);
-        });
-        const blob = new Blob(chunks, { type: mime.split(';')[0] });
-        return { blob, ext: mime.startsWith('video/mp4') ? 'mp4' : 'webm' };
-      } finally {
-        cleanup();
-      }
-    }
-
-    async function renderReceipt(o) {
-      try {
-        await Promise.all([
-          document.fonts.load('800 20px "Plus Jakarta Sans"'), document.fonts.load('600 14px "Plus Jakarta Sans"'),
-          document.fonts.load('italic 24px "Instrument Serif"'),
-        ]);
-      } catch (_) { /* fonts optional */ }
-      const SANS = '"Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif';
-      const SERIF = '"Instrument Serif", Georgia, serif';
-      const price = orderPrice(o);
-      const rows = o.nm.map((n, i) => ({
-        title: o.tier === 'premium' ? 'Premium 3D Santa Story' : (o.tier === 'bundle' ? `Standard Animated Card ${i + 1} of 2` : 'Standard Animated Card'),
-        sub: `${themeNameOf(o, i)} · For ${n}`,
-        amt: o.tier === 'bundle' ? '' : `${APP_CONFIG.CURRENCY}${price}`,
-      }));
-      const W = 640; const L = 56; const R = W - 56;
-      const saves = o.tier === 'bundle' ? APP_CONFIG.PRICES.bundleCompareAt - APP_CONFIG.PRICES.bundle : 0;
-      const H = 530 + rows.length * 62 + (saves ? 26 : 0);
-      const S = 2;
-      const c = document.createElement('canvas');
-      c.width = W * S; c.height = H * S;
-      const x = c.getContext('2d');
-      x.scale(S, S);
-      const fit = (txt, maxW) => { let s = txt; while (s.length > 3 && x.measureText(s).width > maxW) s = s.slice(0, -2); return s === txt ? s : `${s}…`; };
-
-      x.fillStyle = '#F1F5F9'; x.fillRect(0, 0, W, H);
-      x.fillStyle = '#FFFFFF'; roundRectPath(x, 24, 24, W - 48, H - 48, 28); x.fill();
-      x.strokeStyle = 'rgba(15,23,42,0.08)'; x.lineWidth = 1; x.stroke();
-
-      // brand
-      x.fillStyle = '#0F172A'; roundRectPath(x, L, 56, 40, 40, 13); x.fill();
-      x.fillStyle = '#FDE68A'; x.beginPath();
-      const sx = L + 20; const sy = 76;
-      x.moveTo(sx, sy - 9); x.lineTo(sx + 2.6, sy - 2.6); x.lineTo(sx + 9, sy); x.lineTo(sx + 2.6, sy + 2.6);
-      x.lineTo(sx, sy + 9); x.lineTo(sx - 2.6, sy + 2.6); x.lineTo(sx - 9, sy); x.lineTo(sx - 2.6, sy - 2.6); x.closePath(); x.fill();
-      x.textBaseline = 'middle'; x.textAlign = 'left';
-      x.fillStyle = '#0F172A'; x.font = `800 22px ${SANS}`; x.fillText(APP_CONFIG.BRAND_NAME, L + 52, 76);
-      x.textAlign = 'right'; x.fillStyle = '#64748B'; x.font = `800 11px ${SANS}`;
-      let rx = R;
-      [...'PAYMENT RECEIPT'].reverse().forEach((ch) => { x.fillText(ch, rx, 76); rx -= x.measureText(ch).width + 1.6; });
-
-      // paid pill
-      x.fillStyle = '#ECFDF5'; roundRectPath(x, L, 124, 178, 30, 15); x.fill();
-      x.strokeStyle = '#A7F3D0'; x.stroke();
-      x.fillStyle = '#047857'; x.font = `800 11.5px ${SANS}`; x.textAlign = 'left'; x.fillText('✓  PAID · VERIFIED', L + 16, 139.5);
-
-      // meta grid
-      const meta = [
-        ['ORDER ID', o.id, 'DATE', fmtDate(o.ap || o.ts)],
-        ['PAYMENT', 'UPI', 'FORMAT', FORMATS[o.f].label],
-      ];
-      let y = 192;
-      meta.forEach((m) => {
-        x.textAlign = 'left'; x.fillStyle = '#94A3B8'; x.font = `800 10px ${SANS}`;
-        x.fillText(m[0], L, y); x.fillText(m[2], L + 250, y);
-        x.fillStyle = '#0F172A'; x.font = `700 14px ${SANS}`;
-        x.fillText(fit(m[1], 220), L, y + 20); x.fillText(fit(m[3], R - (L + 250)), L + 250, y + 20);
-        y += 58;
+      (opts.videoBtnIds || []).forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.addEventListener('click', downloadVideo);
       });
-
-      // items
-      y += 2;
-      x.strokeStyle = '#E2E8F0'; x.beginPath(); x.moveTo(L, y); x.lineTo(R, y); x.stroke();
-      y += 30;
-      rows.forEach((r) => {
-        x.textAlign = 'left'; x.fillStyle = '#0F172A'; x.font = `700 15px ${SANS}`; x.fillText(fit(r.title, 340), L, y);
-        x.fillStyle = '#64748B'; x.font = `500 12.5px ${SANS}`; x.fillText(fit(r.sub, 400), L, y + 21);
-        if (r.amt) { x.textAlign = 'right'; x.fillStyle = '#0F172A'; x.font = `700 15px ${SANS}`; x.fillText(r.amt, R, y); }
-        y += 62;
+      (opts.pngBtnIds || []).forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.addEventListener('click', downloadPNG);
       });
-      y -= 18;
-      x.strokeStyle = '#E2E8F0'; x.beginPath(); x.moveTo(L, y); x.lineTo(R, y); x.stroke();
-      y += 38;
-      x.textAlign = 'left'; x.fillStyle = '#475569'; x.font = `700 14px ${SANS}`; x.fillText('Total paid', L, y);
-      x.textAlign = 'right'; x.fillStyle = '#0F172A'; x.font = `800 30px ${SANS}`; x.fillText(`${APP_CONFIG.CURRENCY}${price}`, R, y);
-      if (saves) {
-        y += 30; x.fillStyle = '#047857'; x.font = `700 12px ${SANS}`; x.fillText(`You saved ${APP_CONFIG.CURRENCY}${saves} with the 2-Card Bundle`, R, y);
-      }
-
-      // footer
-      y += 56;
-      x.textAlign = 'center'; x.fillStyle = '#0F172A'; x.font = `italic 24px ${SERIF}`; x.fillText('Thank you for gifting with Wishfold', W / 2, y);
-      y += 28;
-      x.fillStyle = '#64748B'; x.font = `500 12px ${SANS}`;
-      x.fillText(`Need help? WhatsApp ${prettyPhone(APP_CONFIG.WHATSAPP_NUMBER)}`, W / 2, y);
-      y += 20;
-      x.fillStyle = '#94A3B8'; x.font = `500 10.5px ${SANS}`;
-      x.fillText('Computer-generated receipt · valid without signature', W / 2, y);
-
-      return new Promise((res) => c.toBlob(res, 'image/png'));
-    }
-
-    function mountPaidDownloads(order, cardIdx) {
-      const vBtn = document.getElementById('download-video-btn');
-      const iBtn = document.getElementById('download-image-btn');
-      const rBtn = document.getElementById('download-receipt-btn');
-      [vBtn, iBtn, rBtn].forEach((b) => b.classList.remove('hidden'));
-      const base = `Wishfold-${order.id}${order.nm.length > 1 ? `-${cardIdx + 1}` : ''}-${safeFilePart(order.nm[cardIdx])}-${order.f}`;
-      const run = async (btn, job) => {
-        if (btn.dataset.busy) return;
-        btn.dataset.busy = '1';
-        const label = btn.querySelector('span');
-        const orig = label.textContent;
-        const status = (s) => { label.textContent = s; };
-        try { await job(status); } catch (e) {
-          console.error(e);
-          showToast(e && e.code === 'no-video' ? 'Video is not supported on this browser — use “Card (Image)”.' : 'Download failed — please try again.');
-        } finally { label.textContent = orig; delete btn.dataset.busy; }
-      };
-      vBtn.addEventListener('click', () => run(vBtn, async (st) => {
-        showToast('Keep this tab open — preparing your video…');
-        const r = await exportCard(order, cardIdx, 'video', st);
-        saveBlob(r.blob, `${base}.${r.ext}`);
-      }));
-      iBtn.addEventListener('click', () => run(iBtn, async (st) => {
-        const r = await exportCard(order, cardIdx, 'image', st);
-        saveBlob(r.blob, `${base}.${r.ext}`);
-      }));
-      rBtn.addEventListener('click', () => run(rBtn, async () => {
-        saveBlob(await renderReceipt(order), `Wishfold-Receipt-${order.id}.png`);
-      }));
-    }
+    };
 
     /* =========================================================================
        APPLICATION CONTROLLER (ROUTING: LANDING / BUILDER / UNLOCKED)
        ========================================================================= */
     (function bootApp() {
       const params = new URLSearchParams(window.location.search);
-      const isUnlocked = APP_CONFIG.ALLOW_LEGACY_KEY && params.get('key') && params.get('key') === APP_CONFIG.UNLOCK_KEY;
-      const isSignedLink = Boolean(params.get('v') && params.get('s'));
-      const isOwnerRoute = params.get('mode') === 'owner';
+      const isUnlocked = params.get('key') && params.get('key') === APP_CONFIG.UNLOCK_KEY;
       const isBuilderRoute = params.get('mode') === 'builder';
+      const isConfirmRoute = params.get('mode') === 'confirm';
 
       const viewLanding = document.getElementById('view-landing');
       const viewBuilder = document.getElementById('view-builder');
       const viewUnlocked = document.getElementById('view-unlocked');
+      const viewConfirm = document.getElementById('view-confirm');
 
       let heroRenderer = null;
       let builderRenderer = null;
       let unlockedRenderer = null;
+      let confirmRenderer = null;
+
+      const getBasePageUrl = () => {
+        if (window.location.origin && window.location.origin !== 'null') {
+          return `${window.location.origin}${window.location.pathname}`;
+        }
+        return window.location.href.split('?')[0];
+      };
 
       /* -----------------------------------------------------------------------
          MODE C: UNLOCKED FULL-SCREEN CLEAN CUSTOMER LINK
          ----------------------------------------------------------------------- */
-      const showUnlockedView = ({ rawTier, validTheme, formatKey, msgIdx, recipientName }, order, cardIdx) => {
+      if (isUnlocked) {
         viewLanding.classList.add('hidden');
         viewBuilder.classList.add('hidden');
         viewUnlocked.classList.remove('hidden');
+        const waFloatBtn = document.getElementById('whatsapp-float-btn');
+        if (waFloatBtn) waFloatBtn.classList.add('hidden');
+
+        const rawTier = params.get('tier') === 'standard' ? 'standard' : 'premium';
+        const rawTheme = params.get('theme') || (rawTier === 'premium' ? 'aurora' : 'classic-red');
+        const validTheme = rawTier === 'premium'
+          ? (PREMIUM_THEMES[rawTheme] ? rawTheme : 'aurora')
+          : (STANDARD_THEMES[rawTheme] ? rawTheme : 'classic-red');
+        const formatKey = FORMATS[params.get('format')] ? params.get('format') : 'story';
+        const msgIdx = clamp(parseInt(params.get('msg') || '0', 10) || 0, 0, WISH_MESSAGES.length - 1);
+        const recipientName = sanitizeName(params.get('name'), 'Friend');
 
         const themeMeta = rawTier === 'premium' ? PREMIUM_THEMES[validTheme] : STANDARD_THEMES[validTheme];
         viewUnlocked.style.background = themeMeta.backdrop;
@@ -4150,7 +3943,7 @@
         const stage = document.getElementById('unlocked-card-stage');
         const resizeUnlocked = () => {
           const maxW = window.innerWidth - 28;
-          const maxH = window.innerHeight - (order ? 150 : 104);
+          const maxH = window.innerHeight - 104;
           fitBoxToBounds(box, FORMATS[formatKey].ratio, Math.min(maxW, 1040), maxH);
         };
         resizeUnlocked();
@@ -4185,56 +3978,34 @@
             showToast('Copy the URL from your address bar to share.');
           }
         });
-        if (order) mountPaidDownloads(order, cardIdx);
-      };
 
-      if (isUnlocked) {
-        const rawTier = params.get('tier') === 'standard' ? 'standard' : 'premium';
-        const rawTheme = params.get('theme') || (rawTier === 'premium' ? 'aurora' : 'classic-red');
-        const validTheme = rawTier === 'premium'
-          ? (PREMIUM_THEMES[rawTheme] ? rawTheme : 'aurora')
-          : (STANDARD_THEMES[rawTheme] ? rawTheme : 'classic-red');
-        const formatKey = FORMATS[params.get('format')] ? params.get('format') : 'story';
-        const msgIdx = clamp(parseInt(params.get('msg') || '0', 10) || 0, 0, WISH_MESSAGES.length - 1);
-        const recipientName = sanitizeName(params.get('name'), 'Friend');
+        const waShareUnlocked = document.getElementById('wa-share-unlocked');
+        if (waShareUnlocked) {
+          const shareMsg = `🎄 Merry Christmas, ${recipientName}!\n\nOpen your personalized 3D Christmas card here:\n${window.location.href}`;
+          waShareUnlocked.href = `https://wa.me/?text=${encodeURIComponent(shareMsg)}`;
+        }
 
-        showUnlockedView({ rawTier, validTheme, formatKey, msgIdx, recipientName });
-        return;
-      }
-
-      /* MODE C2: PAID, SIGNED LINK (verified order -> card + downloads + receipt) */
-      if (isSignedLink) {
-        viewLanding.classList.add('hidden');
-        viewBuilder.classList.add('hidden');
-        showLinkState('Verifying your card…', 'One moment please.', false);
-        verifySignedOrder(params.get('v'), params.get('s')).then((order) => {
-          document.getElementById('view-linkstate').classList.add('hidden');
-          const ci = clamp(parseInt(params.get('c') || '0', 10) || 0, 0, order.nm.length - 1);
-          showUnlockedView({
-            rawTier: order.tier === 'premium' ? 'premium' : 'standard',
-            validTheme: order.th[ci],
-            formatKey: order.f,
-            msgIdx: order.m,
-            recipientName: order.nm[ci],
-          }, order, ci);
-        }).catch((err) => {
-          if (err && err.message === 'setup') showLinkState('Almost ready', 'This store is still being set up. Please message us on WhatsApp and we will send your card.', true);
-          else showLinkState('This link is not valid', 'The link looks incomplete or changed. Please message us on WhatsApp with your order ID.', true);
+        // Payment-verified customers can download the clean card as video or image
+        wireCardDownloads(() => unlockedRenderer, {
+          videoBtnIds: ['dl-video-unlocked'],
+          pngBtnIds: ['dl-png-unlocked'],
+          getName: () => recipientName,
+          getTheme: () => validTheme,
+          onVideoState: (txt) => {
+            const el = document.getElementById('dl-video-unlocked-label');
+            if (el) el.textContent = txt === null ? 'Download Video' : txt;
+          },
         });
-        return;
-      }
-
-      /* MODE D: OWNER PAGE (key setup + one-tap approve) */
-      if (isOwnerRoute) {
-        viewLanding.classList.add('hidden');
-        viewBuilder.classList.add('hidden');
-        bootOwner(params);
         return;
       }
 
       /* -----------------------------------------------------------------------
          MODE B: INTERACTIVE CARD BUILDER STATE & UI
          ----------------------------------------------------------------------- */
+      let builderUnlocked = false;  // flips true once a valid unlock code / key verifies payment
+      let readySheetShown = false;  // the "card is ready" popup only appears once per session
+      let openReadySheet = () => {}; // assigned inside wireBuilderEvents() (declared here for syncBuilderUI scope)
+
       const builderState = {
         tier: 'premium', // 'standard' | 'bundle' | 'premium'
         premiumTheme: 'aurora',
@@ -4320,7 +4091,24 @@
         lines.push(`*Wish Message:* "${msg}"`);
         lines.push(`*Total Price:* ${APP_CONFIG.CURRENCY}${price}`);
         lines.push('');
-        lines.push(`Please share UPI details so I can receive my clean shareable link!`);
+        lines.push(`Payment: I will pay ${APP_CONFIG.CURRENCY}${price} via UPI QR / UPI app / bank transfer and share the payment screenshot here.`);
+
+        // Direct Order Confirmation link so the owner can tap it on WhatsApp & send the unlocked card in 1 click
+        const confirmParams = new URLSearchParams({
+          mode: 'confirm',
+          tier: builderState.tier,
+          theme: builderState.tier === 'premium' ? builderState.premiumTheme : builderState.cards[0].theme,
+          format: builderState.format,
+          name: sanitizeName(builderState.cards[0].name, 'Friend'),
+          msg: String(builderState.msgIdx),
+        });
+        if (builderState.tier === 'bundle') {
+          confirmParams.set('name2', sanitizeName(builderState.cards[1].name, 'Colleague'));
+          confirmParams.set('theme2', builderState.cards[1].theme);
+        }
+        lines.push('');
+        lines.push(`*Order Confirmation Link (Tap to Confirm & Share Card):*`);
+        lines.push(`${getBasePageUrl()}?${confirmParams.toString()}`);
         return lines.join('\n');
       };
 
@@ -4438,12 +4226,21 @@
 
         // Header badge & dynamic CTA button labels
         const tierShort = isPrem ? 'Premium 3D' : isBundle ? '2-Card Bundle' : 'Standard';
-        document.getElementById('builder-header-badge').textContent = `${tierShort} · ${APP_CONFIG.CURRENCY}${price}`;
+        document.getElementById('builder-header-badge').textContent = builderUnlocked
+          ? `${tierShort} · Unlocked ✓`
+          : `${tierShort} · ${APP_CONFIG.CURRENCY}${price}`;
         const ctaText = isBundle
-          ? `Unlock 2 Clean Cards · ${APP_CONFIG.CURRENCY}${price}`
-          : `Unlock Clean Card · ${APP_CONFIG.CURRENCY}${price}`;
+          ? `Pay ${APP_CONFIG.CURRENCY}${price} & Unlock Both`
+          : `Pay ${APP_CONFIG.CURRENCY}${price} & Unlock`;
         document.getElementById('unlock-cta-label').textContent = ctaText;
         document.getElementById('unlock-cta-mobile-label').textContent = ctaText;
+
+        // Download dock video length follows the active tier (9s 3D story / 7s animated)
+        const vidBase = isPrem ? 'Video · 9s' : 'Video · 7s';
+        ['dl-video-label', 'dl-video-mobile-label'].forEach((id) => {
+          const el = document.getElementById(id);
+          if (el) el.textContent = vidBase;
+        });
 
         const themeName = isPrem ? PREMIUM_THEMES[builderState.premiumTheme].name : STANDARD_THEMES[active.theme].name;
         document.getElementById('checkout-summary-line').textContent = isBundle
@@ -4462,6 +4259,7 @@
             theme: active.theme,
             name: active.name,
             message: WISH_MESSAGES[builderState.msgIdx].text,
+            onCycleComplete: openReadySheet,
           });
         } else {
           builderRenderer.setConfig({
@@ -4477,6 +4275,8 @@
         applyParamsToBuilder(queryStr);
         if (heroRenderer) heroRenderer.setPaused(true);
         viewLanding.classList.add('hidden');
+        const waFloatBtn = document.getElementById('whatsapp-float-btn');
+        if (waFloatBtn) waFloatBtn.classList.add('hidden');
         viewBuilder.classList.remove('hidden');
         window.scrollTo({ top: 0, behavior: 'instant' });
         renderMessageChoices();
@@ -4557,76 +4357,201 @@
           if (builderRenderer) builderRenderer.replay();
         });
 
-        // UPI checkout: QR / UPI ID / UPI app, or WhatsApp. Owner then approves with one tap.
-        const phoneInput = document.getElementById('order-customer-phone');
-        let orderIdCache = { sig: '', id: '' };
-        const buildCurrentOrder = () => {
-          const n = builderState.tier === 'bundle' ? 2 : 1;
-          const isPrem = builderState.tier === 'premium';
-          const o = {
-            tier: builderState.tier,
-            th: isPrem ? [builderState.premiumTheme] : builderState.cards.slice(0, n).map((c) => c.theme),
-            nm: builderState.cards.slice(0, n).map((c) => c.name),
-            f: builderState.format,
-            m: builderState.msgIdx,
-            ts: Date.now(),
-            ph: normalizePhone(phoneInput.value),
-          };
-          const norm = normalizeOrder(o);
-          const sig = JSON.stringify([norm.tier, norm.th, norm.nm, norm.f, norm.m]);
-          if (orderIdCache.sig !== sig) orderIdCache = { sig, id: newOrderId() };
-          norm.id = orderIdCache.id;
-          return norm;
+        /* ---------------------------------------------------------------
+           CHECKOUT PAYMENT SHEET (UPI QR · UPI Apps · Bank Transfer)
+           --------------------------------------------------------------- */
+        const copyToClipboard = async (value, successMsg) => {
+          try {
+            await navigator.clipboard.writeText(value);
+            showToast(successMsg);
+          } catch (_) {
+            showToast('Could not copy — please select the text manually.');
+          }
         };
-        const orderTexts = () => {
-          const order = buildCurrentOrder();
-          const base = buildWhatsAppOrderText().replace(/\nPlease share UPI details[^\n]*$/, '').trimEnd();
-          const withId = `${base}\n*Order ID:* ${order.id}`;
-          const direct = `${withId}\n\nPlease share UPI details so I can receive my clean shareable link!`;
-          const approve = `${siteBase()}?mode=owner&o=${encJSON({ id: order.id, tier: order.tier, th: order.th, nm: order.nm, f: order.f, m: order.m, ts: order.ts, ph: order.ph })}`;
-          const paid = `${withId}${order.ph ? `\n*Customer WhatsApp:* ${prettyPhone(order.ph)}` : ''}\n\n✅ I've paid ${APP_CONFIG.CURRENCY}${orderPrice(order)} via UPI (screenshot attached).\n\nOwner approve (one tap):\n${approve}`;
-          return { order, withId, direct, paid };
-        };
-        const refreshPayModal = () => {
-          const { order, withId, direct, paid } = orderTexts();
-          const upi = buildUpiLink(order);
-          document.getElementById('order-summary-preview').textContent = withId;
-          document.getElementById('upi-amount').textContent = `${APP_CONFIG.CURRENCY}${orderPrice(order)}`;
-          document.getElementById('upi-id-text').textContent = APP_CONFIG.UPI_ID;
-          document.getElementById('upi-app-label').textContent = `Pay ${APP_CONFIG.CURRENCY}${orderPrice(order)} in UPI app`;
-          document.getElementById('upi-app-link').href = upi;
-          document.getElementById('order-whatsapp-link').href = `https://wa.me/${APP_CONFIG.WHATSAPP_NUMBER}?text=${encodeURIComponent(paid)}`;
-          document.getElementById('order-whatsapp-direct').href = `https://wa.me/${APP_CONFIG.WHATSAPP_NUMBER}?text=${encodeURIComponent(direct)}`;
-          return { upi, direct };
-        };
-        let lastUpi = '';
-        const triggerCheckout = () => {
-          const { upi } = refreshPayModal();
-          if (upi !== lastUpi) { renderUpiQr(document.getElementById('upi-qr'), upi); lastUpi = upi; }
-          document.getElementById('order-modal').classList.remove('hidden');
-        };
-        phoneInput.addEventListener('input', refreshPayModal);
-        document.getElementById('unlock-cta-main').addEventListener('click', triggerCheckout);
-        document.getElementById('unlock-cta-mobile').addEventListener('click', triggerCheckout);
 
+        // Standard UPI deep link: opens any UPI app with payee + amount pre-filled
+        const buildUpiUri = (amount, note) => {
+          const p = APP_CONFIG.PAYMENT;
+          const q = new URLSearchParams({
+            pa: p.UPI_ID,
+            pn: p.UPI_PAYEE_NAME,
+            am: String(amount),
+            cu: 'INR',
+            tn: note || `${APP_CONFIG.BRAND_NAME} card order`,
+          });
+          return `upi://pay?${q.toString()}`;
+        };
+
+        const fillPaymentSheet = () => {
+          const price = getActivePrice();
+          const tierShort = builderState.tier === 'premium' ? 'Premium 3D' : builderState.tier === 'bundle' ? '2-Card Bundle' : 'Standard';
+          document.getElementById('pay-total-price').textContent = `${APP_CONFIG.CURRENCY}${price}`;
+
+          // UPI deep links + auto-generated Scan-and-Pay QR (amount pre-filled)
+          const upiUri = buildUpiUri(price, `${APP_CONFIG.BRAND_NAME} ${tierShort} order`);
+          document.querySelectorAll('[data-upi-app-link]').forEach((a) => { a.href = upiUri; });
+          document.getElementById('upi-id-label').textContent = APP_CONFIG.PAYMENT.UPI_ID;
+          const qrImg = document.getElementById('upi-qr-img');
+          const qrFallback = document.getElementById('upi-qr-fallback');
+          qrImg.classList.remove('hidden');
+          qrImg.style.objectFit = 'cover';
+          qrFallback.classList.add('hidden');
+          const generatedQr = `https://api.qrserver.com/v1/create-qr-code/?size=230x230&margin=10&data=${encodeURIComponent(upiUri)}`;
+          const customQr = (APP_CONFIG.PAYMENT.UPI_QR_IMAGE_URL || '').trim();
+          qrImg.dataset.fellBack = '0';
+          qrImg.onerror = () => {
+            // Custom branded QR missing/unreachable → silently fall back to the generated QR
+            if (qrImg.dataset.fellBack === '1') {
+              qrImg.classList.add('hidden');
+              qrFallback.classList.remove('hidden');
+              return;
+            }
+            qrImg.dataset.fellBack = '1';
+            qrImg.src = generatedQr;
+          };
+          qrImg.src = customQr || generatedQr;
+          document.getElementById('upi-config-note').classList.toggle('hidden', !APP_CONFIG.PAYMENT.UPI_ID.includes('yourname'));
+
+          // Bank transfer details
+          const bank = APP_CONFIG.PAYMENT.BANK;
+          document.getElementById('bank-value-name').textContent = bank.ACCOUNT_NAME;
+          document.getElementById('bank-value-number').textContent = bank.ACCOUNT_NUMBER;
+          document.getElementById('bank-value-ifsc').textContent = bank.IFSC;
+          document.getElementById('bank-value-bank').textContent = `${bank.BANK_NAME} · ${bank.BRANCH}`;
+
+          // Support contact (call + WhatsApp)
+          document.getElementById('pay-support-number').textContent = APP_CONFIG.PAYMENT.SUPPORT_PHONE_DISPLAY;
+          document.getElementById('pay-support-call').href = `tel:+${APP_CONFIG.WHATSAPP_NUMBER}`;
+          document.getElementById('pay-support-wa').href = `https://wa.me/${APP_CONFIG.WHATSAPP_NUMBER}`;
+        };
+
+        /* ---------------------------------------------------------------
+           UNLOCK AFTER PAYMENT VERIFICATION → ENABLE DOWNLOADS
+           --------------------------------------------------------------- */
+        const applyUnlockToBuilder = () => {
+          builderUnlocked = true;
+          if (builderRenderer) builderRenderer.removeWatermark();
+          document.getElementById('pay-dock').classList.add('hidden');
+          document.getElementById('download-dock').classList.remove('hidden');
+          document.getElementById('mobile-pay-dock').classList.add('hidden');
+          document.getElementById('mobile-download-dock').classList.remove('hidden');
+          document.getElementById('builder-header-badge').textContent = 'Unlocked ✓ · Downloads on';
+          document.getElementById('builder-inline-replay').classList.remove('hidden');
+          showToast('Unlocked! 🎉 Your clean card is ready to download & send.');
+        };
+
+        const triggerCheckout = (downloadIntent = false) => {
+          const text = buildWhatsAppOrderText();
+          const waUrl = `https://wa.me/${APP_CONFIG.WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
+          document.getElementById('order-summary-preview').textContent = text;
+          document.getElementById('order-whatsapp-link').href = waUrl;
+          document.getElementById('pay-download-banner').classList.toggle('hidden', !downloadIntent);
+          fillPaymentSheet();
+          document.getElementById('order-modal').classList.remove('hidden');
+          window.open(waUrl, '_blank', 'noopener,noreferrer');
+        };
+        document.getElementById('unlock-cta-main').addEventListener('click', () => triggerCheckout(false));
+        document.getElementById('unlock-cta-mobile').addEventListener('click', () => triggerCheckout(false));
+        document.getElementById('download-gate-btn').addEventListener('click', () => triggerCheckout(true));
+        document.getElementById('download-gate-mobile').addEventListener('click', () => triggerCheckout(true));
+
+        // Unlock code entry (owner sends this code on WhatsApp after bank/UPI verification)
+        const unlockCodeBtn = document.getElementById('unlock-code-btn');
+        const unlockCodeInput = document.getElementById('unlock-code-input');
+        const tryUnlockCode = () => {
+          const code = unlockCodeInput.value.trim();
+          if (code && code === APP_CONFIG.UNLOCK_KEY) {
+            document.getElementById('order-modal').classList.add('hidden');
+            unlockCodeInput.value = '';
+            applyUnlockToBuilder();
+          } else {
+            showToast('Invalid unlock code — check the code sent on WhatsApp.');
+            unlockCodeInput.classList.add('border-rose-400');
+            setTimeout(() => unlockCodeInput.classList.remove('border-rose-400'), 1600);
+          }
+        };
+        unlockCodeBtn.addEventListener('click', tryUnlockCode);
+        unlockCodeInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') tryUnlockCode(); });
+
+        /* ---------------------------------------------------------------
+           "YOUR CARD IS READY" POPUP (Download Card / Proceed to Payment)
+           --------------------------------------------------------------- */
+        openReadySheet = () => {
+          if (readySheetShown || builderUnlocked) return;
+          readySheetShown = true;
+          document.getElementById('ready-recipient-name').textContent = getActiveCardProps().name;
+          document.getElementById('ready-pay-price').textContent = `· ${APP_CONFIG.CURRENCY}${getActivePrice()}`;
+          document.getElementById('card-ready-sheet').classList.remove('hidden');
+        };
+        document.getElementById('card-ready-close').addEventListener('click', () => {
+          document.getElementById('card-ready-sheet').classList.add('hidden');
+        });
+        document.getElementById('ready-download-btn').addEventListener('click', () => {
+          document.getElementById('card-ready-sheet').classList.add('hidden');
+          triggerCheckout(true);
+        });
+        document.getElementById('ready-pay-btn').addEventListener('click', () => {
+          document.getElementById('card-ready-sheet').classList.add('hidden');
+          triggerCheckout(false);
+        });
+
+        // Wire Video / PNG download buttons (desktop dock + mobile dock) to the builder renderer
+        wireCardDownloads(() => builderRenderer, {
+          videoBtnIds: ['dl-video-btn', 'dl-video-mobile'],
+          pngBtnIds: ['dl-png-btn', 'dl-png-mobile'],
+          getName: () => getActiveCardProps().name,
+          getTheme: () => getActiveCardProps().theme,
+          onVideoState: (txt) => {
+            const base = builderState.tier === 'premium' ? 'Video · 9s' : 'Video · 7s';
+            ['dl-video-label', 'dl-video-mobile-label'].forEach((id) => {
+              const el = document.getElementById(id);
+              if (el) el.textContent = txt === null ? base : txt;
+            });
+          },
+        });
+
+        // Payment method tab switching
+        document.querySelectorAll('[data-paytab]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const tab = btn.dataset.paytab;
+            document.querySelectorAll('[data-paytab]').forEach((b) => {
+              const on = b === btn;
+              b.classList.toggle('bg-slate-900', on);
+              b.classList.toggle('text-white', on);
+              b.classList.toggle('shadow-sm', on);
+              b.classList.toggle('text-slate-500', !on);
+            });
+            ['qr', 'apps', 'bank'].forEach((p) => {
+              document.getElementById(`pay-panel-${p}`).classList.toggle('hidden', p !== tab);
+            });
+          });
+        });
+
+        // Copy UPI ID + per-field bank detail copy buttons
+        document.getElementById('copy-upi-id').addEventListener('click', () => {
+          copyToClipboard(APP_CONFIG.PAYMENT.UPI_ID, 'UPI ID copied — paste it in any UPI app!');
+        });
+        const bankCopyMap = {
+          name: () => APP_CONFIG.PAYMENT.BANK.ACCOUNT_NAME,
+          number: () => APP_CONFIG.PAYMENT.BANK.ACCOUNT_NUMBER,
+          ifsc: () => APP_CONFIG.PAYMENT.BANK.IFSC,
+          bank: () => `${APP_CONFIG.PAYMENT.BANK.BANK_NAME}, ${APP_CONFIG.PAYMENT.BANK.BRANCH}`,
+        };
+        document.querySelectorAll('[data-bank-copy]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const val = bankCopyMap[btn.dataset.bankCopy]();
+            copyToClipboard(val, `${btn.dataset.bankLabel || 'Detail'} copied!`);
+          });
+        });
+
+        /* QR fallback handled inside fillPaymentSheet() via qrImg.onerror */
+
+        // Modal open/close behaviour
         const orderModal = document.getElementById('order-modal');
         document.getElementById('order-modal-close').addEventListener('click', () => orderModal.classList.add('hidden'));
         orderModal.addEventListener('click', (e) => { if (e.target === orderModal) orderModal.classList.add('hidden'); });
-        document.getElementById('upi-copy-btn').addEventListener('click', async () => {
-          try {
-            await navigator.clipboard.writeText(APP_CONFIG.UPI_ID);
-            showToast('UPI ID copied!');
-          } catch (_) {
-            showToast(`UPI ID: ${APP_CONFIG.UPI_ID}`);
-          }
-        });
-        document.getElementById('order-copy-btn').addEventListener('click', async () => {
-          try {
-            await navigator.clipboard.writeText(orderTexts().withId);
-            showToast('Order summary copied to clipboard!');
-          } catch (_) {
-            showToast('Select the summary text above to copy.');
-          }
+        document.getElementById('order-copy-btn').addEventListener('click', () => {
+          copyToClipboard(buildWhatsAppOrderText(), 'Order summary copied to clipboard!');
         });
 
         // Back button returns smoothly to Landing view
@@ -4649,6 +4574,306 @@
       wireBuilderEvents();
 
       /* -----------------------------------------------------------------------
+         MODE D: ORDER CONFIRMATION & OWNER LINK SENDER (?mode=confirm)
+         ----------------------------------------------------------------------- */
+      const confirmState = {
+        orderId: `WF-${String(Date.now()).slice(-5)}`,
+        tier: 'premium', // 'standard' | 'bundle' | 'premium'
+        theme1: 'aurora',
+        theme2: 'snowy-night',
+        name1: 'Friend',
+        name2: 'Colleague',
+        format: 'story',
+        msgIdx: 0,
+        customerPhone: '',
+      };
+
+      const applyParamsToConfirm = (searchStr) => {
+        const sp = new URLSearchParams(searchStr);
+        const t = sp.get('tier');
+        if (['standard', 'bundle', 'premium'].includes(t)) confirmState.tier = t;
+        const th = sp.get('theme');
+        if (confirmState.tier === 'premium') {
+          confirmState.theme1 = th && PREMIUM_THEMES[th] ? th : 'aurora';
+        } else {
+          confirmState.theme1 = th && STANDARD_THEMES[th] ? th : 'classic-red';
+        }
+        const th2 = sp.get('theme2');
+        if (th2 && STANDARD_THEMES[th2]) confirmState.theme2 = th2;
+        const f = sp.get('format');
+        if (f && FORMATS[f]) confirmState.format = f;
+        const n1 = sp.get('name');
+        if (n1) confirmState.name1 = sanitizeName(n1, 'Friend');
+        const n2 = sp.get('name2');
+        if (n2) confirmState.name2 = sanitizeName(n2, 'Colleague');
+        const m = parseInt(sp.get('msg'), 10);
+        if (!Number.isNaN(m) && WISH_MESSAGES[m]) confirmState.msgIdx = m;
+        const ph = sp.get('phone');
+        if (ph) confirmState.customerPhone = ph;
+      };
+
+      const buildUnlockedCustomerUrl = (cardSlot = 0) => {
+        const isPrem = confirmState.tier === 'premium';
+        const renderTier = isPrem ? 'premium' : 'standard';
+        const theme = isPrem
+          ? (PREMIUM_THEMES[confirmState.theme1] ? confirmState.theme1 : 'aurora')
+          : cardSlot === 1
+            ? (STANDARD_THEMES[confirmState.theme2] ? confirmState.theme2 : 'snowy-night')
+            : (STANDARD_THEMES[confirmState.theme1] ? confirmState.theme1 : 'classic-red');
+        const name = sanitizeName(cardSlot === 1 ? confirmState.name2 : confirmState.name1, cardSlot === 1 ? 'Colleague' : 'Friend');
+        const q = new URLSearchParams({
+          name,
+          tier: renderTier,
+          theme,
+          format: confirmState.format,
+          msg: String(confirmState.msgIdx),
+          key: APP_CONFIG.UNLOCK_KEY,
+        });
+        return `${getBasePageUrl()}?${q.toString()}`;
+      };
+
+      const buildOwnerConfirmationWhatsAppMessage = () => {
+        const isPrem = confirmState.tier === 'premium';
+        const isBundle = confirmState.tier === 'bundle';
+        const price = APP_CONFIG.PRICES[confirmState.tier];
+        const fmtLabel = FORMATS[confirmState.format].label;
+        const link1 = buildUnlockedCustomerUrl(0);
+        const link2 = isBundle ? buildUnlockedCustomerUrl(1) : null;
+        const theme1Name = isPrem
+          ? PREMIUM_THEMES[confirmState.theme1].name
+          : STANDARD_THEMES[confirmState.theme1].name;
+
+        const lines = [
+          `✅ *Order Confirmed — ${APP_CONFIG.BRAND_NAME}*`,
+          `*Order ID:* #${confirmState.orderId}`,
+          `*Payment Status:* ${APP_CONFIG.CURRENCY}${price} Verified ✓`,
+          '',
+        ];
+        if (isBundle) {
+          lines.push(`*Package:* 2-Card Standard Bundle (${fmtLabel})`);
+          lines.push(`*Card 1 (${sanitizeName(confirmState.name1, 'Friend')} — ${theme1Name}):*`);
+          lines.push(link1);
+          lines.push('');
+          lines.push(`*Card 2 (${sanitizeName(confirmState.name2, 'Colleague')} — ${STANDARD_THEMES[confirmState.theme2].name}):*`);
+          lines.push(link2);
+        } else {
+          lines.push(`*Recipient:* ${sanitizeName(confirmState.name1, 'Friend')}`);
+          lines.push(`*Card Style:* ${isPrem ? 'Premium 3D' : 'Standard'} · ${theme1Name} (${fmtLabel})`);
+          lines.push('');
+          lines.push(`🎁 *Open & Download Your Unlocked Card (No Watermark):*`);
+          lines.push(link1);
+        }
+        lines.push('');
+        lines.push(`🔑 *Unlock Code:* ${APP_CONFIG.UNLOCK_KEY}`);
+        lines.push(`You can open the link above to view your clean full-screen card, download the Video / PNG, or forward the link directly to your recipient. Merry Christmas! 🎄`);
+        return lines.join('\n');
+      };
+
+      const sizeConfirmStage = () => {
+        const shell = document.getElementById('confirm-frame-shell');
+        const box = document.getElementById('confirm-aspect-box');
+        if (!shell || !box || viewConfirm.classList.contains('hidden')) return;
+        const maxW = Math.max(190, shell.clientWidth - 24);
+        const maxH = Math.min(window.innerHeight * 0.44, 380);
+        fitBoxToBounds(box, FORMATS[confirmState.format].ratio, maxW, maxH);
+      };
+
+      const populateConfirmThemeSelects = () => {
+        const sel1 = document.getElementById('confirm-theme-select');
+        const sel2 = document.getElementById('confirm-theme-2-select');
+        const isPrem = confirmState.tier === 'premium';
+        const catalog1 = isPrem ? Object.values(PREMIUM_THEMES) : Object.values(STANDARD_THEMES);
+        if (! (isPrem ? PREMIUM_THEMES[confirmState.theme1] : STANDARD_THEMES[confirmState.theme1])) {
+          confirmState.theme1 = isPrem ? 'aurora' : 'classic-red';
+        }
+        sel1.innerHTML = catalog1.map((t) => `<option value="${t.id}">${t.name} (${t.subtitle})</option>`).join('');
+        sel1.value = confirmState.theme1;
+
+        sel2.innerHTML = Object.values(STANDARD_THEMES).map((t) => `<option value="${t.id}">${t.name} (${t.subtitle})</option>`).join('');
+        sel2.value = STANDARD_THEMES[confirmState.theme2] ? confirmState.theme2 : 'snowy-night';
+      };
+
+      const syncConfirmUI = () => {
+        const isPrem = confirmState.tier === 'premium';
+        const isBundle = confirmState.tier === 'bundle';
+        const price = APP_CONFIG.PRICES[confirmState.tier];
+
+        document.querySelectorAll('[data-confirm-tier]').forEach((btn) => {
+          btn.classList.toggle('is-selected', btn.dataset.confirmTier === confirmState.tier);
+        });
+
+        populateConfirmThemeSelects();
+
+        document.getElementById('confirm-name-1').value = confirmState.name1;
+        document.getElementById('confirm-name-2').value = confirmState.name2;
+        document.getElementById('confirm-format-select').value = confirmState.format;
+        document.getElementById('confirm-msg-select').value = String(confirmState.msgIdx);
+        document.getElementById('confirm-customer-phone').value = confirmState.customerPhone;
+
+        document.getElementById('confirm-name-2-box').classList.toggle('hidden', !isBundle);
+        document.getElementById('confirm-theme-2-box').classList.toggle('hidden', !isBundle);
+        document.getElementById('confirm-link-2-wrap').classList.toggle('hidden', !isBundle);
+
+        const n1 = sanitizeName(confirmState.name1, 'Friend');
+        const n2 = sanitizeName(confirmState.name2, 'Colleague');
+        const theme1Name = isPrem ? PREMIUM_THEMES[confirmState.theme1].name : STANDARD_THEMES[confirmState.theme1].name;
+
+        document.getElementById('confirm-order-id').textContent = `#${confirmState.orderId}`;
+        document.getElementById('confirm-summary-name').textContent = isBundle ? `${n1} & ${n2}` : n1;
+        document.getElementById('confirm-summary-tier').textContent = isBundle
+          ? `2-Card Bundle · ${theme1Name} + ${STANDARD_THEMES[confirmState.theme2].name}`
+          : `${isPrem ? 'Premium 3D' : 'Standard'} · ${theme1Name}`;
+        document.getElementById('confirm-summary-format').textContent = FORMATS[confirmState.format].label;
+        document.getElementById('confirm-summary-price').textContent = `${APP_CONFIG.CURRENCY}${price} · Verified ✓`;
+
+        const link1 = buildUnlockedCustomerUrl(0);
+        document.getElementById('confirm-link-1-input').value = link1;
+        document.getElementById('confirm-open-link-1').href = link1;
+        document.getElementById('confirm-link-1-label').textContent = isBundle
+          ? `Card 1 Unlocked Clean Link (${n1})`
+          : 'Unlocked Clean Card Link (No Watermark)';
+
+        if (isBundle) {
+          const link2 = buildUnlockedCustomerUrl(1);
+          document.getElementById('confirm-link-2-input').value = link2;
+          document.getElementById('confirm-open-link-2').href = link2;
+        }
+
+        document.getElementById('confirm-wa-msg-preview').textContent = buildOwnerConfirmationWhatsAppMessage();
+
+        sizeConfirmStage();
+        const stage = document.getElementById('confirm-card-stage');
+        const renderTier = isPrem ? 'premium' : 'standard';
+        if (!confirmRenderer) {
+          confirmRenderer = new CardRenderer(stage, {
+            watermarked: false,
+            showPhaseChip: false,
+            tier: renderTier,
+            theme: confirmState.theme1,
+            name: n1,
+            message: WISH_MESSAGES[confirmState.msgIdx].text,
+          });
+        } else {
+          confirmRenderer.setConfig({
+            tier: renderTier,
+            theme: confirmState.theme1,
+            name: n1,
+            message: WISH_MESSAGES[confirmState.msgIdx].text,
+          });
+        }
+      };
+
+      const openConfirmInPlace = (queryStr = '') => {
+        applyParamsToConfirm(queryStr);
+        if (heroRenderer) heroRenderer.setPaused(true);
+        if (builderRenderer) builderRenderer.setPaused(true);
+        viewLanding.classList.add('hidden');
+        viewBuilder.classList.add('hidden');
+        const waFloatBtn = document.getElementById('whatsapp-float-btn');
+        if (waFloatBtn) waFloatBtn.classList.add('hidden');
+        viewConfirm.classList.remove('hidden');
+        window.scrollTo({ top: 0, behavior: 'instant' });
+        syncConfirmUI();
+        requestAnimationFrame(() => sizeConfirmStage());
+        if (confirmRenderer) confirmRenderer.setPaused(false);
+        document.title = `Order Confirmation — ${APP_CONFIG.BRAND_NAME}`;
+      };
+
+      const wireConfirmEvents = () => {
+        document.querySelectorAll('[data-confirm-tier]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            confirmState.tier = btn.dataset.confirmTier;
+            syncConfirmUI();
+          });
+        });
+
+        document.getElementById('confirm-name-1').addEventListener('input', (e) => {
+          confirmState.name1 = e.target.value;
+          syncConfirmUI();
+        });
+        document.getElementById('confirm-name-2').addEventListener('input', (e) => {
+          confirmState.name2 = e.target.value;
+          syncConfirmUI();
+        });
+        document.getElementById('confirm-theme-select').addEventListener('change', (e) => {
+          confirmState.theme1 = e.target.value;
+          syncConfirmUI();
+        });
+        document.getElementById('confirm-theme-2-select').addEventListener('change', (e) => {
+          confirmState.theme2 = e.target.value;
+          syncConfirmUI();
+        });
+        document.getElementById('confirm-format-select').addEventListener('change', (e) => {
+          confirmState.format = e.target.value;
+          syncConfirmUI();
+        });
+        document.getElementById('confirm-msg-select').addEventListener('change', (e) => {
+          confirmState.msgIdx = Number(e.target.value);
+          syncConfirmUI();
+        });
+        document.getElementById('confirm-customer-phone').addEventListener('input', (e) => {
+          confirmState.customerPhone = e.target.value;
+        });
+
+        const copyHelper = async (val, msg) => {
+          try {
+            await navigator.clipboard.writeText(val);
+            showToast(msg);
+          } catch (_) {
+            showToast('Select the text box to copy manually.');
+          }
+        };
+
+        document.getElementById('confirm-copy-link-1').addEventListener('click', () => {
+          copyHelper(buildUnlockedCustomerUrl(0), 'Unlocked Card Link copied! Paste it on WhatsApp.');
+        });
+        document.getElementById('confirm-copy-link-2').addEventListener('click', () => {
+          copyHelper(buildUnlockedCustomerUrl(1), 'Card 2 Unlocked Link copied!');
+        });
+        document.getElementById('confirm-copy-msg-btn').addEventListener('click', () => {
+          copyHelper(buildOwnerConfirmationWhatsAppMessage(), 'Order Confirmation message copied!');
+        });
+
+        document.getElementById('confirm-send-wa-btn').addEventListener('click', () => {
+          const msg = buildOwnerConfirmationWhatsAppMessage();
+          const digits = (confirmState.customerPhone || '').replace(/\D+/g, '');
+          const cleanPhone = digits.length === 10 ? `91${digits}` : digits;
+          const waUrl = cleanPhone
+            ? `https://wa.me/${cleanPhone}?text=${encodeURIComponent(msg)}`
+            : `https://wa.me/?text=${encodeURIComponent(msg)}`;
+          window.open(waUrl, '_blank', 'noopener,noreferrer');
+        });
+
+        wireCardDownloads(() => confirmRenderer, {
+          videoBtnIds: ['confirm-dl-video'],
+          pngBtnIds: ['confirm-dl-png'],
+          getName: () => sanitizeName(confirmState.name1, 'Friend'),
+          getTheme: () => confirmState.theme1,
+          onVideoState: (txt) => {
+            const el = document.getElementById('confirm-dl-video-label');
+            if (el) el.textContent = txt === null ? 'Download Video' : txt;
+          },
+        });
+
+        document.getElementById('confirm-back-btn').addEventListener('click', () => {
+          if (isConfirmRoute && window.location.protocol.startsWith('http')) {
+            window.location.href = window.location.pathname;
+            return;
+          }
+          if (confirmRenderer) confirmRenderer.setPaused(true);
+          viewConfirm.classList.add('hidden');
+          viewLanding.classList.remove('hidden');
+          if (!heroRenderer) initHeroDemo();
+          else heroRenderer.setPaused(false);
+          document.title = `${APP_CONFIG.BRAND_NAME} — Magical 3D Personalized Christmas Cards`;
+        });
+
+        window.addEventListener('resize', sizeConfirmStage);
+      };
+
+      wireConfirmEvents();
+
+      /* -----------------------------------------------------------------------
          MODE A: LANDING PAGE INTERACTIONS
          ----------------------------------------------------------------------- */
       const initHeroDemo = () => {
@@ -4665,6 +4890,12 @@
           message: WISH_MESSAGES[0].text,
         });
       };
+
+      // If directly visited via ?mode=confirm, boot straight into Order Confirmation & Owner Link Sender
+      if (isConfirmRoute) {
+        openConfirmInPlace(window.location.search);
+        return;
+      }
 
       // If directly visited via ?mode=builder, boot straight into Builder workspace
       if (isBuilderRoute) {
@@ -4719,6 +4950,20 @@
 
       // Top 3 Occasion Navigation Tabs (New Year / Christmas / Birthday)
       const teaserCtrl = initComingSoonTeasers();
+
+      // Surface the support contact number from APP_CONFIG across the landing page
+      ['footer-pay-phone', 'footer-contact-phone'].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = APP_CONFIG.PAYMENT.SUPPORT_PHONE_DISPLAY;
+      });
+
+      // Floating WhatsApp chat button (payment help / general enquiries)
+      const waFloat = document.getElementById('whatsapp-float-btn');
+      if (waFloat) {
+        waFloat.href = `https://wa.me/${APP_CONFIG.WHATSAPP_NUMBER}?text=${encodeURIComponent(
+          `Hi ${APP_CONFIG.BRAND_NAME}! I'd like to order a personalized Christmas card. Please share the details.`
+        )}`;
+      }
       const panels = {
         newyear: document.getElementById('panel-newyear'),
         christmas: document.getElementById('panel-christmas'),
@@ -4786,6 +5031,17 @@
             const href = link.getAttribute('href') || '?mode=builder';
             const qIdx = href.indexOf('?');
             openBuilderInPlace(qIdx >= 0 ? href.slice(qIdx) : '');
+          }
+        });
+      });
+
+      document.querySelectorAll('[data-confirm-link]').forEach((link) => {
+        link.addEventListener('click', (e) => {
+          if (isSandboxedOrigin) {
+            e.preventDefault();
+            const href = link.getAttribute('href') || '?mode=confirm';
+            const qIdx = href.indexOf('?');
+            openConfirmInPlace(qIdx >= 0 ? href.slice(qIdx) : '');
           }
         });
       });
